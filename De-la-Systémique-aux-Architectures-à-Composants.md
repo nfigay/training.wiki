@@ -758,6 +758,8 @@ public class GestionCompteBean implements GestionCompteLocal {
 └───────────────────────────────────┘
 ```
 
+![alt](https://github.com/nfigay/training/blob/main/img/EJBContainer.svg)
+
 ### 5.3 Comparaison avec approches modernes
 
 #### Spring (compromis)
@@ -861,6 +863,7 @@ Diagramme de classes
 │ CompteEpargne│
 └──────────────┘
 ```
+![alt](https://github.com/nfigay/training/blob/main/img/diagrammeDeClassesSystemeBancaire.svg)
 
 **Limites visibles** :
 - Pas de visualisation des préoccupations techniques
@@ -889,6 +892,9 @@ Diagramme de composants
 └─────────────────┘  └─────────────────┘
     Interchangeable       Interchangeable
 ```
+
+![alt](https://github.com/nfigay/training/blob/main/img/systemeBancairesComposants.svg)
+
 
 **Avantages visibles** :
 - ✅ Séparation métier/technique explicite
@@ -920,6 +926,7 @@ Diagramme de composants
 │  - Connection Pool                       │
 └──────────────────────────────────────────┘
 ```
+![alt](https://github.com/nfigay/training/blob/main/img/systemeBancaireVueComposants.svg)
 
 ### 6.3 Modélisation MBSE/EA
 
@@ -950,6 +957,8 @@ Diagramme de composants
 │  - Réseaux: Load balancer              │
 └─────────────────────────────────────────┘
 ```
+![alt](https://github.com/nfigay/training/blob/main/img/niveauxArchiMate.svg)
+
 
 **Séparation of concerns verticale** :
 - Chaque niveau répond à une préoccupation distincte
@@ -1153,6 +1162,7 @@ Pour maîtriser la complexité des systèmes modernes :
 │  - Services externes                    │
 └─────────────────────────────────────────┘
 ```
+![alt](https://github.com/nfigay/training/blob/main/img/couchesVues.svg)
 
 **Caractéristiques clés** :
 - ✅ Domain pur sans dépendances techniques
@@ -1201,6 +1211,7 @@ Pour maîtriser la complexité des systèmes modernes :
          └──────────────────────────────────┘
               Interchangeables
 ```
+![alt](https://github.com/nfigay/training/blob/main/img/architectureHexagonale.svg)
 
 ### 8.3 Patterns architecturaux systémiques
 
@@ -1322,6 +1333,7 @@ public class FraudeDetectionListener {
                      └─────────────────┘ └─────────────┘ └──────────────┘
                         Indépendants      Indépendants    Indépendants
 ```
+![alt](https://github.com/nfigay/training/blob/main/img/architectureEvenementielle.svg)
 
 **Bénéfices systémiques** :
 - Découplage spatial (composants ne se connaissent pas)
@@ -1356,6 +1368,7 @@ public class FraudeDetectionListener {
 │  └──────────────────────────────────────┘   │
 └─────────────────────────────────────────────┘
 ```
+![alt](https://github.com/nfigay/training/blob/main/img/CQRS.svg)
 
 **Code illustratif** :
 ```java
@@ -1463,6 +1476,7 @@ public class CompteQueryHandler {
 │  - Kubernetes pour orchestration            │
 └─────────────────────────────────────────────┘
 ```
+![alt](https://github.com/nfigay/training/blob/main/img/tracabilite.svg)
 
 ### 8.5 Checklist pour architectes
 
@@ -1541,6 +1555,7 @@ public class CompteQueryHandler {
 │  └──────────────────────────────────┘  │
 └────────────────────────────────────────┘
 ```
+![alt](https://github.com/nfigay/training/blob/main/img/exempleDAPR.svg)
 
 **Bénéfices** : Séparation radicale métier/technique, similaire à CCM
 
@@ -1688,6 +1703,7 @@ public class JpaCompteRepository implements ICompteRepository {
 │  Interchangeable  Interchangeable           │
 └─────────────────────────────────────────────┘
 ```
+![alt](https://github.com/nfigay/training/blob/main/img/diagrammeSolution.svg)
 
 #### Plan de migration
 
@@ -1826,6 +1842,7 @@ Complexité croissante
 │ systèmes        │    Architecture distribuée
 └─────────────────┘
 ```
+![alt](https://github.com/nfigay/training/blob/main/img/syntheseParadigmes.svg)
 
 ### 9.2 Leçons essentielles
 
@@ -2068,6 +2085,7 @@ Système de systèmes bancaire
 │  corrélation d'événements multi-composants     │
 └────────────────────────────────────────────────┘
 ```
+![alt](https://github.com/nfigay/training/blob/main/img/vueLogique.svg)
 
 ##### Implémentation
 
@@ -2329,6 +2347,7 @@ public class FraudeEventListener {
 │  └───────────────────────────────────────────────┘ │
 └─────────────────────────────────────────────────────┘
 ```
+![alt](https://github.com/nfigay/training/blob/main/img/vueDeploiement.svg)
 
 ##### Bénéfices obtenus
 
@@ -2447,6 +2466,8 @@ public class OrderManager extends BaseEntity
 │ NotificationSvc  │  │ AnalyticsService │  │ FraudService     │
 └──────────────────┘  └──────────────────┘  └──────────────────┘
 ```
+
+![alt](https://github.com/nfigay/training/blob/main/img/vueComposants.svg)
 
 **Implémentation Saga** :
 
@@ -2658,6 +2679,8 @@ Client    OrderSaga    Inventory    PaymentSvc    EventBus    NotificationSvc
   │           │            │             │            │  sendEmail() │
   │           │            │             │            │              │
 ```
+![alt](https://github.com/nfigay/training/blob/main/img/sagaSequence.svg)
+
 
 ##### Bénéfices de la migration
 
@@ -3976,6 +3999,7 @@ Le MBSE moderne est agile : modèles vivants, synchronisés avec le code, évolu
 │  5. HIÉRARCHIE : Niveaux d'abstraction          │
 └─────────────────────────────────────────────────┘
 ```
+![alt](https://github.com/nfigay/training/blob/main/img/deRosnay.svg)
 
 ### Checklist architecture à composants
 
@@ -4044,12 +4068,4 @@ Déployable seul ?       → OUI
 
 # Valider une interface
 Contrat clair ?         → OUI
-Stable────────┘
-                │
-┌───────────────▼─────────────────────────┐
-│  Application Layer                      │
-│  ┌─────────────────────────────────┐    │
-│  │ <<component>> Use Cases         │    │
-│  │ (métier pur, testable)          │    │
-│  └─────────────────────────────────┘    │
-└───────────────┬─────────────────
+Stable ?                → OUI
