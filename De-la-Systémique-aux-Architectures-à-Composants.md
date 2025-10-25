@@ -41,7 +41,7 @@ Ces ruptures ne sont pas fortuites : elles découlent toutes de la **pensée sys
 
 ## 2. Fondements : La pensée systémique {#fondements}
 
-### 2.1 Définition (De Rosnay, "Le Macroscope", 1975)
+### 2.1 Définition (De Rosnay, "[Le Macroscope](https://fr.wikipedia.org/wiki/Jo%C3%ABl_de_Rosnay)", 1975)
 
 > "Un système est un ensemble d'éléments en interaction dynamique, organisés en fonction d'un but."
 
