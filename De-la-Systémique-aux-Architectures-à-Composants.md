@@ -1,4 +1,4 @@
-# De la Systémique aux Architectures à Composants
+![alt](url)# De la Systémique aux Architectures à Composants
 ## Maîtriser la complexité par les changements de paradigmes
 
 ---
@@ -95,7 +95,7 @@ end note
 
 @enduml
 ```
-
+![alt](url)
 ### 2.3 Principes de maîtrise de la complexité
 
 #### Décomposition hiérarchique
