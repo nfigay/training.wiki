@@ -95,7 +95,7 @@ end note
 
 @enduml
 ```
-![alt](url)
+![alt](https://github.com/nfigay/training/blob/main/img/systemeDeSystemesBancaire.svg)
 ### 2.3 Principes de maîtrise de la complexité
 
 #### Décomposition hiérarchique
@@ -162,9 +162,10 @@ class Compte {
   - numero: int
   + crediter()
   + debiter()
-}
+}Â
 @enduml
 ```
+![alt](https://github.com/nfigay/training/blob/main/img/compteClasseUML.svg)
 
 **Met en évidence** : encapsulation métier
 
@@ -189,6 +190,7 @@ object "c2:Compte" as c2 {
 c1 --> c2 : virement
 @enduml
 ```
+![alt](https://github.com/nfigay/training/blob/main/img/virementRelation.svg)
 
 **Met en évidence** : interactions dynamiques
 
@@ -214,6 +216,7 @@ Compte -> Logger: log()
 Client <-- Compte: confirmation
 @enduml
 ```
+![alt](https://github.com/nfigay/training/blob/main/img/ComptesSequence.svg)
 
 **Met en évidence** : orchestration, émergence comportementale
 
@@ -352,6 +355,8 @@ end note
 
 @enduml
 ```
+![alt](https://github.com/nfigay/training/blob/main/img/comptesCorbaComponent.svg)
+
 
 **Avantages** :
 1. **Métier pur** : aucune dépendance technique dans le code
@@ -430,6 +435,7 @@ end note
 
 @enduml
 ```
+![alt](https://github.com/nfigay/training/blob/main/img/compteService.svg)
 
 **Met en évidence** :
 - Contrats explicites
@@ -469,6 +475,7 @@ node "Serveur JEE" <<execution environment>> {
 }
 @enduml
 ```
+![alt](https://github.com/nfigay/training/blob/main/img/serveurJ2EE.svg)
 
 **Met en évidence** :
 - Environnement d'exécution (conteneur)
@@ -514,6 +521,7 @@ end note
 
 @enduml
 ```
+![alt](https://github.com/nfigay/training/blob/main/img/systemeBancaire.svg)
 
 **Met en évidence** : systèmes de systèmes, émergence
 
@@ -554,6 +562,7 @@ end note
 
 @enduml
 ```
+![alt](https://github.com/nfigay/training/blob/main/img/compteService.svg)
 
 **Met en évidence** : séparation des rôles/préoccupations
 
@@ -634,6 +643,7 @@ end note
 
 @enduml
 ```
+![alt](https://github.com/nfigay/training/blob/main/img/EvolutionHistorique.svg)
 
 **Constat** : Chaque niveau applique la **séparation of concerns** à un niveau d'abstraction différent :
 - CCM : métier vs. services applicatifs
@@ -666,6 +676,7 @@ end note
 │  └──────────────────────────────────┘  │
 └────────────────────────────────────────┘
 ```
+
 
 #### Contrats CCM
 
