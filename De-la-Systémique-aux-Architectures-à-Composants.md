@@ -881,8 +881,8 @@ Diagramme de composants
 │  Ports:                            │
 │  □─○ Métier (ICompte)              │  ← Interface métier pure
 │  □─○ Admin (IAdmin)                │  ← Interface administration
-│  □─◄ Persistence (IRepository)    │  ← Dépendance technique
-│  □─◄ Notification (IEvents)       │  ← Dépendance technique
+│  □─◄ Persistence (IRepository)     │  ← Dépendance technique
+│  □─◄ Notification (IEvents)        │  ← Dépendance technique
 └────────────────────────────────────┘
          │                    │
          ▼                    ▼
@@ -935,26 +935,26 @@ Diagramme de composants
 ```
 ┌─────────────────────────────────────────┐
 │  MOTIVATION (Pourquoi?)                 │
-│  - Objectifs: "Réduire les fraudes"    │
+│  - Objectifs: "Réduire les fraudes"     │
 │  - Stakeholders: Direction, Clients     │
 └─────────────────┬───────────────────────┘
                   │
 ┌─────────────────▼───────────────────────┐
 │  BUSINESS (Quoi?)                       │
-│  - Processus: "Vérifier transaction"   │
-│  - Services: "Détection anomalies"     │
+│  - Processus: "Vérifier transaction"    │
+│  - Services: "Détection anomalies"      │
 └─────────────────┬───────────────────────┘
                   │
 ┌─────────────────▼───────────────────────┐
 │  APPLICATION (Comment logique?)         │
-│  - Composants: GestionCompte           │
-│  - Services: ICompte, ITransaction     │
+│  - Composants: GestionCompte            │
+│  - Services: ICompte, ITransaction      │
 └─────────────────┬───────────────────────┘
                   │
 ┌─────────────────▼───────────────────────┐
 │  TECHNOLOGY (Comment physique?)         │
-│  - Serveurs: WildFly, PostgreSQL       │
-│  - Réseaux: Load balancer              │
+│  - Serveurs: WildFly, PostgreSQL        │
+│  - Réseaux: Load balancer               │
 └─────────────────────────────────────────┘
 ```
 ![alt](https://github.com/nfigay/training/blob/main/img/niveauxArchiMate.svg)
@@ -1174,7 +1174,7 @@ Pour maîtriser la complexité des systèmes modernes :
 
 ```
          ┌──────────────────────────────────┐
-         │  Adaptateurs Primaires (In)     │
+         │  Adaptateurs Primaires (In)      │
          │  - REST API                      │
          │  - GraphQL                       │
          │  - Message Queue Consumer        │
@@ -1320,13 +1320,13 @@ public class FraudeDetectionListener {
 **Architecture événementielle**
 
 ```
-┌──────────────┐         Events        ┌──────────────────┐
-│  Composant A │────────────────────────▶│  Event Bus       │
+┌──────────────┐         Events         ┌──────────────────┐
+│  Composant A │───────────────────────▶│  Event Bus       │
 │  (Publisher) │                        │  (Kafka/RabbitMQ)│
 └──────────────┘                        └─────────┬────────┘
                                                   │
-                              ┌───────────────────┼───────────────┐
-                              │                   │               │
+                              ┌───────────────────┼──────────────┐
+                              │                   │              │
                      ┌────────▼────────┐ ┌────────▼────┐ ┌───────▼──────┐
                      │  Composant B    │ │ Composant C │ │ Composant D  │
                      │  (Subscriber)   │ │ (Subscriber)│ │ (Subscriber) │
@@ -1347,14 +1347,14 @@ public class FraudeDetectionListener {
 
 **Solution** :
 ```
-┌────────────────────────────────────────────┐
-│  Write Side (Commands)                     │
-│  ┌──────────────────────────────────────┐  │
-│  │  Composant écriture                  │  │
-│  │  - Règles métier complexes           │  │
-│  │  - Validations                       │  │
-│  │  - Transactions                      │  │
-│  └──────────────┬───────────────────────┘  │
+┌─────────────────────────────────────────────┐
+│  Write Side (Commands)                      │
+│  ┌──────────────────────────────────────┐   │
+│  │  Composant écriture                  │   │
+│  │  - Règles métier complexes           │   │
+│  │  - Validations                       │   │
+│  │  - Transactions                      │   │
+│  └──────────────┬───────────────────────┘   │
 │                 │ Events                    │
 └─────────────────┼───────────────────────────┘
                   │
@@ -1454,15 +1454,15 @@ public class CompteQueryHandler {
 ┌───────────────▼─────────────────────────────┐
 │  BUSINESS                                   │
 │  Service: Surveillance transactions         │
-│  Processus: Analyser chaque opération      │
+│  Processus: Analyser chaque opération       │
 └───────────────┬─────────────────────────────┘
                 │ implémenté par
 ┌───────────────▼─────────────────────────────┐
 │  LOGIQUE (Composants)                       │
-│  ┌─────────────┐  ┌──────────────────┐     │
-│  │ Composant   │  │ Composant        │     │
-│  │ Transaction │─▶│ FraudeDetection  │     │
-│  └─────────────┘  └──────────────────┘     │
+│  ┌─────────────┐  ┌──────────────────┐      │
+│  │ Composant   │  │ Composant        │      │
+│  │ Transaction │─▶│ FraudeDetection  │      │
+│  └─────────────┘  └──────────────────┘      │
 │       │ Events           │                  │
 │       └──────────────────┘                  │
 │       Émergence: détection patterns         │
@@ -1545,7 +1545,7 @@ public class CompteQueryHandler {
 │  │  Code métier pur                 │  │
 │  │  (aucune dépendance technique)   │  │
 │  └──────────────┬───────────────────┘  │
-│                 │ API locale            │
+│                 │ API locale           │
 │  ┌──────────────▼───────────────────┐  │
 │  │  Dapr Sidecar                    │  │
 │  │  - State management              │  │
@@ -1682,24 +1682,24 @@ public class JpaCompteRepository implements ICompteRepository {
 │  CompteController (REST adapter)           │
 └─────────────────┬──────────────────────────┘
                   │
-┌─────────────────▼──────────────────────────┐
-│  Application Layer                         │
-│  ┌──────────────────────────────────────┐  │
-│  │  DebiterCompteUseCase                │  │
-│  │  (orchestration, pas de technique)   │  │
-│  └──┬───────────────┬──────────────┬────┘  │
+┌─────────────────▼───────────────────────────┐
+│  Application Layer                          │
+│  ┌──────────────────────────────────────┐   │
+│  │  DebiterCompteUseCase                │   │
+│  │  (orchestration, pas de technique)   │   │
+│  └──┬───────────────┬──────────────┬────┘   │
 │     │               │              │        │
 │     │ ◄ICompteRepo  │ ◄ISecurity   │ ◄IAudit│
 └─────┼───────────────┼──────────────┼────────┘
       │               │              │
 ┌─────▼───────────────▼──────────────▼────────┐
 │  Infrastructure Layer                       │
-│  ┌──────────────┐ ┌──────────┐ ┌─────────┐ │
-│  │ JpaRepo      │ │ KeyCloak │ │ ELK     │ │
-│  │ (PostgreSQL) │ │ Security │ │ Audit   │ │
-│  └──────────────┘ └──────────┘ └─────────┘ │
+│  ┌──────────────┐ ┌──────────┐ ┌─────────┐  │
+│  │ JpaRepo      │ │ KeyCloak │ │ ELK     │  │
+│  │ (PostgreSQL) │ │ Security │ │ Audit   │  │
+│  └──────────────┘ └──────────┘ └─────────┘  │
 │     ↕                ↕            ↕         │
-│  [MongoDB]        [LDAP]      [Kafka]      │
+│  [MongoDB]        [LDAP]      [Kafka]       │
 │  Interchangeable  Interchangeable           │
 └─────────────────────────────────────────────┘
 ```
@@ -2081,7 +2081,7 @@ Système de systèmes bancaire
 │  - SoldeModifie (de GestionComptes)            │
 │                                                │
 │  Comportement émergent:                        │
-│  Détection de patterns de fraude par          │
+│  Détection de patterns de fraude par           │
 │  corrélation d'événements multi-composants     │
 └────────────────────────────────────────────────┘
 ```
@@ -2310,41 +2310,41 @@ public class FraudeEventListener {
 ┌─────────────────────────────────────────────────────┐
 │  Kubernetes Cluster                                 │
 │                                                     │
-│  ┌───────────────────────────────────────────────┐ │
-│  │  Namespace: banking                           │ │
-│  │                                               │ │
-│  │  ┌──────────────────┐  ┌──────────────────┐  │ │
-│  │  │ Pod: comptes     │  │ Pod: operations  │  │ │
-│  │  │ ┌──────────────┐ │  │ ┌──────────────┐ │  │ │
-│  │  │ │ Container    │ │  │ │ Container    │ │  │ │
-│  │  │ │ GestionCompte│ │  │ │ Operations   │ │  │ │
-│  │  │ └──────────────┘ │  │ └──────────────┘ │  │ │
-│  │  │ ┌──────────────┐ │  │ ┌──────────────┐ │  │ │
-│  │  │ │ Dapr Sidecar │ │  │ │ Dapr Sidecar │ │  │ │
-│  │  │ │ - State      │ │  │ │ - PubSub     │ │  │ │
-│  │  │ │ - PubSub     │ │  │ │ - Invocation │ │  │ │
-│  │  │ └──────────────┘ │  │ └──────────────┘ │  │ │
-│  │  └──────────────────┘  └──────────────────┘  │ │
-│  │                                               │ │
-│  │  ┌──────────────────┐                        │ │
-│  │  │ Pod: fraude      │                        │ │
-│  │  │ ┌──────────────┐ │                        │ │
-│  │  │ │ Container    │ │                        │ │
-│  │  │ │ DetectionFraude│                        │ │
-│  │  │ └──────────────┘ │                        │ │
-│  │  │ ┌──────────────┐ │                        │ │
-│  │  │ │ Dapr Sidecar │ │                        │ │
-│  │  │ │ - PubSub Sub │ │                        │ │
-│  │  │ └──────────────┘ │                        │ │
-│  │  └──────────────────┘                        │ │
-│  └───────────────────────────────────────────────┘ │
+│  ┌───────────────────────────────────────────────┐  │
+│  │  Namespace: banking                           │  │
+│  │                                               │  │
+│  │  ┌──────────────────┐  ┌──────────────────┐   │  │
+│  │  │ Pod: comptes     │  │ Pod: operations  │   │  │
+│  │  │ ┌──────────────┐ │  │ ┌──────────────┐ │   │  │
+│  │  │ │ Container    │ │  │ │ Container    │ │   │  │
+│  │  │ │ GestionCompte│ │  │ │ Operations   │ │   │  │
+│  │  │ └──────────────┘ │  │ └──────────────┘ │   │  │
+│  │  │ ┌──────────────┐ │  │ ┌──────────────┐ │   │  │
+│  │  │ │ Dapr Sidecar │ │  │ │ Dapr Sidecar │ │   │  │
+│  │  │ │ - State      │ │  │ │ - PubSub     │ │   │  │
+│  │  │ │ - PubSub     │ │  │ │ - Invocation │ │   │  │
+│  │  │ └──────────────┘ │  │ └──────────────┘ │   │  │
+│  │  └──────────────────┘  └──────────────────┘   │  │
+│  │                                               │  │
+│  │  ┌──────────────────┐                         │  │
+│  │  │ Pod: fraude      │                         │  │
+│  │  │ ┌──────────────┐ │                         │  │
+│  │  │ │ Container    │ │                         │  │
+│  │  │ │ DetectionFraude│                         │  │
+│  │  │ └──────────────┘ │                         │  │
+│  │  │ ┌──────────────┐ │                         │  │
+│  │  │ │ Dapr Sidecar │ │                         │  │
+│  │  │ │ - PubSub Sub │ │                         │  │
+│  │  │ └──────────────┘ │                         │  │
+│  │  └──────────────────┘                         │  │
+│  └───────────────────────────────────────────────┘  │
 │                                                     │
-│  ┌───────────────────────────────────────────────┐ │
-│  │  Infrastructure Services                      │ │
-│  │  - PostgreSQL (state)                         │ │
-│  │  - Kafka (events)                             │ │
-│  │  - Redis (cache)                              │ │
-│  └───────────────────────────────────────────────┘ │
+│  ┌───────────────────────────────────────────────┐  │
+│  │  Infrastructure Services                      │  │
+│  │  - PostgreSQL (state)                         │  │
+│  │  - Kafka (events)                             │  │
+│  │  - Redis (cache)                              │  │
+│  └───────────────────────────────────────────────┘  │
 └─────────────────────────────────────────────────────┘
 ```
 ![alt](https://github.com/nfigay/training/blob/main/img/vueDeploiement.svg)
@@ -2460,8 +2460,8 @@ public class OrderManager extends BaseEntity
                     │   Event Bus (Kafka) │
                     └──────────┬──────────┘
                                │
-         ┌─────────────────────┼─────────────────────┐
-         │                     │                     │
+         ┌─────────────────────┼────────────────────┐
+         │                     │                    │
 ┌────────▼─────────┐  ┌────────▼─────────┐  ┌───────▼──────────┐
 │ NotificationSvc  │  │ AnalyticsService │  │ FraudService     │
 └──────────────────┘  └──────────────────┘  └──────────────────┘
@@ -2655,29 +2655,29 @@ public class InventoryService implements IInventoryService {
 **Diagramme de séquence de la saga** :
 
 ```
-Client    OrderSaga    Inventory    PaymentSvc    EventBus    NotificationSvc
-  │           │            │             │            │              │
-  ├─place()──▶│            │             │            │              │
-  │           ├─create()   │             │            │              │
-  │           ├──────────publish(OrderCreated)───────▶│              │
-  │           │            │             │            │              │
-  │           ├─reserve()─▶│             │            │              │
-  │           │◄─success───┤             │            │              │
-  │           │            │             │            │              │
-  │           ├──────────publish(PaymentRequested)───▶│              │
-  │◄─orderId──┤            │             │            │              │
-  │           │            │             │            │              │
-  │           │            │             │◄───────────┤              │
-  │           │            │             │ (async)    │              │
-  │           │            │             ├─charge()   │              │
+Client    OrderSaga    Inventory    PaymentSvc    EventBus      NotificationSvc
+  │           │            │             │            │                │
+  ├─place()──▶│            │             │            │                │
+  │           ├─create()   │             │            │                │
+  │           ├──────────publish(OrderCreated)───────▶│                │
+  │           │            │             │            │                │
+  │           ├─reserve()─▶│             │            │                │
+  │           │◄─success───┤             │            │                │
+  │           │            │             │            │                │
+  │           ├──────────publish(PaymentRequested)───▶│                │
+  │◄─orderId──┤            │             │            │                │
+  │           │            │             │            │                │
+  │           │            │             │◄───────────┤                │
+  │           │            │             │ (async)    │                │
+  │           │            │             ├─charge()   │                │
   │           │            │             ├──publish(PaymentSucceeded)─▶│
-  │           │            │             │            │              │
-  │           │◄────────────────────────────────────PaymentSucceeded│
-  │           ├─markPaid() │             │            │              │
-  │           ├──────────publish(OrderCompleted)─────▶│              │
-  │           │            │             │            ├─────────────▶│
-  │           │            │             │            │  sendEmail() │
-  │           │            │             │            │              │
+  │           │            │             │            │                │
+  │           │◄────────────────────────────────────PaymentSucceeded   │
+  │           ├─markPaid() │             │            │                │
+  │           ├──────────publish(OrderCompleted)─────▶│                │
+  │           │            │             │            ├───────────────▶│
+  │           │            │             │            │  sendEmail()   │
+  │           │            │             │            │                │
 ```
 ![alt](https://github.com/nfigay/training/blob/main/img/sagaSequence.svg)
 
@@ -3992,7 +3992,7 @@ Le MBSE moderne est agile : modèles vivants, synchronisés avec le code, évolu
 ┌─────────────────────────────────────────────────┐
 │  PENSÉE SYSTÉMIQUE (De Rosnay)                  │
 ├─────────────────────────────────────────────────┤
-│  1. GLOBALITÉ : Le tout ≠ somme des parties    │
+│  1. GLOBALITÉ : Le tout ≠ somme des parties     │
 │  2. INTERACTION : Relations > éléments          │
 │  3. ORGANISATION : Structure ↔ fonction         │
 │  4. COMPLEXITÉ : Propriétés émergentes          │
