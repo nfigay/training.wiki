@@ -1448,7 +1448,7 @@ public class CompteQueryHandler {
 ```
 ┌─────────────────────────────────────────────┐
 │  MOTIVATION                                 │
-│  Objectif: Détecter fraudes bancaires      │
+│  Objectif: Détecter fraudes bancaires       │
 └───────────────┬─────────────────────────────┘
                 │ réalisé par
 ┌───────────────▼─────────────────────────────┐
