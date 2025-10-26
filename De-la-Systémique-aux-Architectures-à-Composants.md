@@ -2921,7 +2921,6 @@ public class CompteSpecial {
 - **Tests à adapter**: [nombre estimé]
 - **Migration données**: [Oui/Non]
 - **Compatibilité**: [stratégie]
-```
 
 ### Annexe E : Exemples de code complets
 
