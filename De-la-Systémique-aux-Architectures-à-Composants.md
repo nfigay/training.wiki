@@ -522,7 +522,47 @@ end note
 @enduml
 ```
 ![alt](https://github.com/nfigay/training/blob/main/img/systemeBancaire.svg)
+**PlantUML** :
+```plantuml
+@startuml
+left to right direction
 
+component System {
+
+  component PaymentService {
+    port clientPort
+    port serverPort
+    component Validator {
+      port validatePort
+    }
+    component Ledger {
+      port ledgerPort
+    }
+  }
+
+  component AuthService {
+    port authPort
+    port logPort
+    component TokenManager {
+      port tokenPort
+    }
+  }
+
+  port systemPort1
+  port systemPort2
+}
+
+' Connectors strictly between ports (never prefixed)
+clientPort --> authPort
+serverPort --> validatePort
+validatePort --> ledgerPort
+logPort --> tokenPort
+systemPort1 --> clientPort
+systemPort2 --> authPort
+
+@enduml
+```
+![alt](https://github.com/nfigay/training/blob/main/img/compositeExemple.svg)
 **Met en évidence** : systèmes de systèmes, émergence
 
 #### Diagramme de ports
