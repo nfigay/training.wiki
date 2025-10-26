@@ -317,8 +317,8 @@ Le paradigme composant est la **traduction directe** des principes systémiques 
 │  │  - crediter()                │   │
 │  │  - debiter()                 │   │
 │  └──────────────────────────────┘   │
-│            ▲                         │
-│            │ Hooks/Callbacks         │
+│            ▲                        │
+│            │ Hooks/Callbacks        │
 │  ┌─────────┴──────────────────────┐ │
 │  │    Conteneur CCM               │ │
 │  │  - Transaction                 │ │
@@ -487,15 +487,15 @@ node "Serveur JEE" <<execution environment>> {
 ```
 ┌─────────────────────────────────────┐
 │     SystemeBancaire                 │
-│  ┌──────────┐      ┌────────────┐  │
-│  │ Comptes  │─────▶│ Paiements  │  │
-│  └──────────┘      └────────────┘  │
+│  ┌──────────┐      ┌────────────┐   │
+│  │ Comptes  │─────▶│ Paiements  │   │
+│  └──────────┘      └────────────┘   │
 │       │                   │         │
 │       └──────┬────────────┘         │
-│              ▼                       │
-│       ┌─────────────┐                │
-│       │ Conformité  │                │
-│       └─────────────┘                │
+│              ▼                      │
+│       ┌─────────────┐               │
+│       │ Conformité  │               │
+│       └─────────────┘               │
 └─────────────────────────────────────┘
        Comportement émergent :
        détection de fraude
@@ -668,8 +668,8 @@ end note
 │  │ Event Service                    │  │
 │  │ Lifecycle Management             │  │
 │  └──────────────────────────────────┘  │
-│              ▲                          │
-│              │ Hooks standardisés       │
+│              ▲                         │
+│              │ Hooks standardisés      │
 │  ┌───────────┴──────────────────────┐  │
 │  │   Component Implementation       │  │
 │  │   (Code métier pur)              │  │
@@ -749,7 +749,7 @@ public class GestionCompteBean implements GestionCompteLocal {
 │  │  - Transaction              │  │
 │  │  - Monitoring               │  │
 │  └──────────┬──────────────────┘  │
-│             ▼                      │
+│             ▼                     │
 │  ┌─────────────────────────────┐  │
 │  │  EJB Instance Pool          │  │
 │  │  - Lifecycle management     │  │
