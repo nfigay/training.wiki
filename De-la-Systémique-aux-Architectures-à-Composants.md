@@ -891,6 +891,28 @@ Diagramme de classes
 ```
 **PlantUML** :
 ```
+@startuml
+skinparam classAttributeIconSize 0
+
+class Compte {
+  - solde
+  - numero
+  + crediter()
+  + debiter()
+}
+
+class Transaction {
+  - montant
+  - date
+  + executer()
+}
+
+class CompteEpargne
+
+Compte <|-- CompteEpargne
+Compte "1" o-- "*" Transaction
+
+@enduml
 ```
 
 ![alt](https://github.com/nfigay/training/blob/main/img/diagrammeDeClassesSystemeBancaire.svg)
@@ -923,8 +945,44 @@ Diagramme de composants
     Interchangeable       Interchangeable
 ```
 
-**PlantUML** :
+**PlantUML** 
 ```
+@startuml
+skinparam componentStyle rectangle
+
+' Composant principal avec ports
+component "GestionCompte" <<component>> {
+
+  [Métier] as ICompte <<interface>>
+  [Admin] as IAdmin <<interface>>
+  [Persistence] as IRepository <<interface>>
+  [Notification] as IEvents <<interface>>
+
+}
+
+' Composants techniques
+component "JpaPersistence" <<component>>
+component "KafkaEvents" <<component>>
+
+' Liens entre composants
+GestionCompte --> JpaPersistence : Persistence (IRepository)
+GestionCompte --> KafkaEvents : Notification (IEvents)
+
+' Ports métiers et admin (interfaces exposées)
+GestionCompte --> ICompte : Métier
+GestionCompte --> IAdmin : Admin
+
+' Annotations interchangeables
+note bottom of JpaPersistence
+  Interchangeable
+end note
+
+note bottom of KafkaEvents
+  Interchangeable
+end note
+
+@enduml
+
 ```
 
 ![alt](https://github.com/nfigay/training/blob/main/img/systemeBancairesComposants.svg)
@@ -962,6 +1020,31 @@ Diagramme de composants
 ```
 **PlantUML** :
 ```
+@startuml
+skinparam componentStyle rectangle
+
+' Execution environment
+package "Serveur Application (WildFly)" <<execution environment>> {
+
+  ' Artefact EAR
+  package "banque.ear" <<artifact>> {
+
+    component "GestionCompte" <<component>>
+    component "JpaPersistence" <<component>>
+
+  }
+
+  ' Container services
+  note bottom
+    Container Services:
+    - Transaction Manager
+    - Security Manager
+    - Connection Pool
+  end note
+
+}
+
+@enduml
 ```
 
 ![alt](https://github.com/nfigay/training/blob/main/img/systemeBancaireVueComposants.svg)
@@ -997,6 +1080,30 @@ Diagramme de composants
 ```
 **PlantUML** :
 ```
+@startuml
+skinparam rectangle {
+  Shadowing false
+  BackgroundColor #F0F0F0
+}
+
+' Motivation
+rectangle "MOTIVATION (Pourquoi?)\n- Objectifs: \"Réduire les fraudes\"\n- Stakeholders: Direction, Clients" as Motivation
+
+' Business
+rectangle "BUSINESS (Quoi?)\n- Processus: \"Vérifier transaction\"\n- Services: \"Détection anomalies\"" as Business
+
+' Application
+rectangle "APPLICATION (Comment logique?)\n- Composants: GestionCompte\n- Services: ICompte, ITransaction" as Application
+
+' Technology
+rectangle "TECHNOLOGY (Comment physique?)\n- Serveurs: WildFly, PostgreSQL\n- Réseaux: Load balancer" as Technology
+
+' Liens verticaux
+Motivation --> Business
+Business --> Application
+Application --> Technology
+
+@enduml
 ```
 
 ![alt](https://github.com/nfigay/training/blob/main/img/niveauxArchiMate.svg)
@@ -1206,6 +1313,26 @@ Pour maîtriser la complexité des systèmes modernes :
 ```
 **PlantUML** :
 ```
+@startuml
+skinparam rectangle {
+  Shadowing false
+  BackgroundColor #E8F0FE
+}
+
+' Presentation Layer
+rectangle "Presentation Layer (API)\n- REST Controllers (adaptateurs)" as Presentation
+
+' Domain Layer
+rectangle "Domain Layer\n- Entités métier\n- Règles métier\n- Interfaces de ports (abstractions)" as Domain
+
+' Infrastructure Layer
+rectangle "Infrastructure Layer\n- Adaptateurs techniques\n- Implémentations de ports\n- Services externes" as Infrastructure
+
+' Liens verticaux
+Presentation --> Domain
+Domain --> Infrastructure
+
+@enduml
 ```
 
 ![alt](https://github.com/nfigay/training/blob/main/img/couchesVues.svg)
@@ -1259,6 +1386,43 @@ Pour maîtriser la complexité des systèmes modernes :
 ```
 **PlantUML** :
 ```
+@startuml
+skinparam componentStyle rectangle
+skinparam rectangle {
+  Shadowing false
+  BackgroundColor #F9F9F9
+}
+
+' Adaptateurs primaires (In)
+rectangle "Adaptateurs Primaires (In)\n- REST API\n- GraphQL\n- Message Queue Consumer" as InAdapters
+
+' Composant Application
+package "Application" <<component>> {
+
+  rectangle "Use Cases (métier pur)\n- TransfererArgent\n- OuvrirCompte" as UseCases
+
+  rectangle "Domain Model\n- Compte (entité)\n- Règles métier" as DomainModel
+
+  rectangle "Ports (interfaces)\n◄ ICompteRepository\n◄ INotificationService\n◄ IAuditLog" as Ports
+
+}
+
+' Adaptateurs secondaires (Out)
+rectangle "Adaptateurs Secondaires (Out)\n- JpaCompteRepository\n- KafkaNotificationService\n- ElasticsearchAuditLog" as OutAdapters
+
+' Flux vertical
+InAdapters --> UseCases
+UseCases --> DomainModel
+DomainModel --> Ports
+Ports --> OutAdapters
+
+' Note interchangeables
+note bottom of OutAdapters
+  Interchangeables
+end note
+
+@enduml
+
 ```
 
 ![alt](https://github.com/nfigay/training/blob/main/img/architectureHexagonale.svg)
@@ -1385,6 +1549,39 @@ public class FraudeDetectionListener {
 ```
 **PlantUML** :
 ```
+@startuml
+skinparam componentStyle rectangle
+
+' Composant A (Publisher)
+component "Composant A\n(Publisher)" as A
+
+' Event Bus
+component "Event Bus\n(Kafka/RabbitMQ)" as Bus
+
+' Composants abonnés
+component "Composant B\n(Subscriber)" as B
+component "Composant C\n(Subscriber)" as C
+component "Composant D\n(Subscriber)" as D
+
+' Liens Pub/Sub
+A --> Bus : Events
+
+Bus --> B
+Bus --> C
+Bus --> D
+
+' Notes abonnés
+note bottom of B
+  Indépendants
+end note
+note bottom of C
+  Indépendants
+end note
+note bottom of D
+  Indépendants
+end note
+
+@enduml
 ```
 
 ![alt](https://github.com/nfigay/training/blob/main/img/architectureEvenementielle.svg)
@@ -1424,6 +1621,31 @@ public class FraudeDetectionListener {
 ```
 **PlantUML** :
 ```
+@startuml
+skinparam componentStyle rectangle
+skinparam rectangle {
+  Shadowing false
+  BackgroundColor #F5F5F5
+}
+
+' Write Side
+package "Write Side (Commands)" {
+
+  component "Composant écriture\n- Règles métier complexes\n- Validations\n- Transactions" as WriteComponent
+
+}
+
+' Read Side
+package "Read Side (Queries)" {
+
+  component "Composant lecture\n- Vue dénormalisée\n- Optimisée pour requêtes\n- Pas de logique métier" as ReadComponent
+
+}
+
+' Événements et flux
+WriteComponent --> ReadComponent : Events
+
+@enduml
 ```
 
 ![alt](https://github.com/nfigay/training/blob/main/img/CQRS.svg)
@@ -1536,6 +1758,43 @@ public class CompteQueryHandler {
 ```
 **PlantUML** :
 ```
+@startuml
+skinparam componentStyle rectangle
+skinparam rectangle {
+  Shadowing false
+  BackgroundColor #F9F9F9
+}
+
+' Motivation
+rectangle "MOTIVATION\nObjectif: Détecter fraudes bancaires" as Motivation
+
+' Business
+rectangle "BUSINESS\nService: Surveillance transactions\nProcessus: Analyser chaque opération" as Business
+
+' Logique / Composants
+package "LOGIQUE (Composants)" {
+
+  component "Composant Transaction" as Transaction
+  component "Composant FraudeDetection" as FraudDetection
+
+  ' Flèche events
+  Transaction --> FraudDetection : Events
+
+  note bottom of FraudDetection
+    Émergence: détection patterns
+  end note
+}
+
+' Réalisation
+rectangle "RÉALISATION\n- Microservice \"transactions\" (Docker)\n- Microservice \"fraud-detection\" (Docker)\n- Kafka pour événements\n- Kubernetes pour orchestration" as Realisation
+
+' Flux vertical
+Motivation --> Business : réalisé par
+Business --> Transaction : implémenté par
+FraudDetection --> Realisation : déployé sur
+Transaction --> Realisation : déployé sur
+
+@enduml
 ```
 
 ![alt](https://github.com/nfigay/training/blob/main/img/tracabilite.svg)
@@ -1619,6 +1878,24 @@ public class CompteQueryHandler {
 ```
 **PlantUML** :
 ```
+@startuml
+skinparam componentStyle rectangle
+skinparam rectangle {
+  Shadowing false
+  BackgroundColor #F9F9F9
+}
+
+package "Application Container" {
+
+  rectangle "Code métier pur\n(aucune dépendance technique)" as BusinessLogic
+
+  rectangle "Dapr Sidecar\n- State management\n- Pub/Sub\n- Service invocation\n- Secrets" as DaprSidecar
+
+  ' Flèche pour API locale
+  BusinessLogic --> DaprSidecar : API locale
+}
+
+@enduml
 ```
 
 ![alt](https://github.com/nfigay/training/blob/main/img/exempleDAPR.svg)
@@ -1771,6 +2048,58 @@ public class JpaCompteRepository implements ICompteRepository {
 ```
 **PlantUML** :
 ```
+@startuml
+skinparam componentStyle rectangle
+skinparam rectangle {
+  Shadowing false
+  BackgroundColor #F9F9F9
+}
+
+' API Layer
+rectangle "API Layer\nCompteController (REST adapter)" as APILayer
+
+' Application Layer
+package "Application Layer" {
+
+  rectangle "DebiterCompteUseCase\n(orchestration, pas de technique)" as UseCase
+
+  ' Interfaces
+  interface "ICompteRepo" as ICompteRepo
+  interface "ISecurity" as ISecurity
+  interface "IAudit" as IAudit
+
+  ' Liens UseCase vers interfaces
+  UseCase --> ICompteRepo
+  UseCase --> ISecurity
+  UseCase --> IAudit
+}
+
+' Infrastructure Layer
+package "Infrastructure Layer" {
+
+  component "JpaRepo\n(PostgreSQL)" as JpaRepo
+  component "KeyCloak\nSecurity" as KeyCloak
+  component "ELK\nAudit" as ELK
+
+  ' Dépendances
+  ICompteRepo --> JpaRepo
+  ISecurity --> KeyCloak
+  IAudit --> ELK
+
+  ' Bases / messages interchangeables
+  database "MongoDB\nInterchangeable" as MongoDB
+  database "LDAP\nInterchangeable" as LDAP
+  database "Kafka" as Kafka
+
+  JpaRepo --> MongoDB
+  KeyCloak --> LDAP
+  ELK --> Kafka
+}
+
+' Flux API → Application
+APILayer --> UseCase
+
+@enduml
 ```
 ![alt](https://github.com/nfigay/training/blob/main/img/diagrammeSolution.svg)
 
@@ -1913,6 +2242,30 @@ Complexité croissante
 ```
 **PlantUML** :
 ```
+@startuml
+skinparam rectangle {
+  Shadowing false
+  BackgroundColor #F9F9F9
+}
+
+' Procédural
+rectangle "Procédural\n→ Maîtrise algorithmique" as Procedural
+
+' Objet
+rectangle "Objet (UML1)\n→ Encapsulation, modularité\nLimite : héritage technique" as ObjectUML
+
+' Composant
+rectangle "Composant (UML2)\n→ Séparation of concerns\nComposition > héritage" as ComponentUML
+
+' Systèmes de systèmes
+rectangle "Systèmes de systèmes\n→ Émergence, résilience\nArchitecture distribuée" as SoS
+
+' Flux vertical avec shifts
+Procedural --> ObjectUML : Shift objet
+ObjectUML --> ComponentUML : Shift composant
+ComponentUML --> SoS : Shift SoS
+
+@enduml
 ```
 ![alt](https://github.com/nfigay/training/blob/main/img/syntheseParadigmes.svg)
 
@@ -2159,6 +2512,59 @@ Système de systèmes bancaire
 ```
 **PlantUML** :
 ```
+@startuml
+skinparam componentStyle rectangle
+skinparam rectangle {
+  Shadowing false
+  BackgroundColor #F9F9F9
+}
+
+' Composant GestionComptes
+component "GestionComptes" <<component>> {
+  rectangle "Ports fournis:\n○ ICompteService (métier)\n○ ICompteQuery (lecture)" as GCProvided
+  rectangle "Ports requis:\n◄ ICompteRepository (persistence)\n◄ IEventPublisher (événements)" as GCRequired
+}
+
+note bottom of GestionComptes
+  Events émis:
+  - CompteOuvert
+  - CompteFerme
+  - SoldeModifie
+end note
+
+' Composant GestionOperations
+component "GestionOperations" <<component>> {
+  rectangle "Ports fournis:\n○ IOperationService" as GOProvided
+  rectangle "Ports requis:\n◄ ICompteService (autre composant)\n◄ IEventPublisher" as GORequired
+}
+
+note bottom of GestionOperations
+  Events émis:
+  - OperationExecutee
+  - OperationRefusee
+end note
+
+' Composant DetectionFraude
+component "DetectionFraude" <<component>> {
+  rectangle "Ports fournis:\n○ IFraudeAnalyse" as DFProvided
+  rectangle "Ports requis:\n◄ IEventSubscriber (écoute)\n◄ IMLModel (machine learning)" as DFRequired
+}
+
+note bottom of DetectionFraude
+  Events écoutés:
+  - OperationExecutee (de GestionOperations)
+  - SoldeModifie (de GestionComptes)
+
+  Comportement émergent:
+  Détection de patterns de fraude par corrélation d'événements multi-composants
+end note
+
+' Relations entre composants
+GestionOperations --> GestionComptes : ICompteService
+DetectionFraude --> GestionOperations : OperationExecutee
+DetectionFraude --> GestionComptes : SoldeModifie
+
+@enduml
 ```
 ![alt](https://github.com/nfigay/training/blob/main/img/vueLogique.svg)
 
@@ -2424,6 +2830,55 @@ public class FraudeEventListener {
 ```
 **PlantUML** :
 ```
+@startuml
+skinparam componentStyle rectangle
+skinparam rectangle {
+  Shadowing false
+  BackgroundColor #F0F8FF
+}
+
+package "Kubernetes Cluster" {
+
+  package "Namespace: banking" {
+
+    ' Pod comptes
+    package "Pod: comptes" {
+      component "Container: GestionCompte" as GestionCompte
+      component "Dapr Sidecar\n- State\n- PubSub" as DaprCompte
+    }
+
+    ' Pod operations
+    package "Pod: operations" {
+      component "Container: Operations" as Operations
+      component "Dapr Sidecar\n- PubSub\n- Invocation" as DaprOperations
+    }
+
+    ' Pod fraude
+    package "Pod: fraude" {
+      component "Container: DetectionFraude" as DetectionFraude
+      component "Dapr Sidecar\n- PubSub Sub" as DaprFraude
+    }
+
+  }
+
+  ' Infrastructure Services
+  package "Infrastructure Services" {
+    database "PostgreSQL (state)" as PostgreSQL
+    database "Kafka (events)" as Kafka
+    database "Redis (cache)" as Redis
+  }
+
+}
+
+' Relations possibles
+GestionCompte --> PostgreSQL
+Operations --> Kafka
+DetectionFraude --> Kafka
+GestionCompte --> DaprCompte
+Operations --> DaprOperations
+DetectionFraude --> DaprFraude
+
+@enduml
 ```
 ![alt](https://github.com/nfigay/training/blob/main/img/vueDeploiement.svg)
 
@@ -2546,6 +3001,33 @@ public class OrderManager extends BaseEntity
 ```
 **PlantUML** :
 ```
+@startuml
+skinparam componentStyle uml2
+
+' Services producteurs
+component "OrderService\n(orchestrateur)" as OrderService
+component "InventoryService" as InventoryService
+component "PaymentService" as PaymentService
+
+' Event Bus
+component "Event Bus\n(Kafka)" as EventBus
+
+' Services consommateurs
+component "NotificationService" as NotificationService
+component "AnalyticsService" as AnalyticsService
+component "FraudService" as FraudService
+
+' Connexions producteurs -> EventBus
+OrderService --> EventBus
+InventoryService --> EventBus
+PaymentService --> EventBus
+
+' Connexions EventBus -> consommateurs
+EventBus --> NotificationService
+EventBus --> AnalyticsService
+EventBus --> FraudService
+@enduml
+
 ```
 
 ![alt](https://github.com/nfigay/training/blob/main/img/vueComposants.svg)
@@ -2762,6 +3244,36 @@ Client    OrderSaga    Inventory    PaymentSvc    EventBus      NotificationSvc
 ```
 **PlantUML** :
 ```
+@startuml
+autonumber
+
+actor Client
+
+participant "OrderSaga" as OrderSaga
+participant "Inventory" as Inventory
+participant "PaymentSvc" as PaymentSvc
+participant "EventBus" as EventBus
+participant "NotificationSvc" as NotificationSvc
+
+' Début du scénario
+Client -> OrderSaga : place()
+OrderSaga -> OrderSaga : create()
+OrderSaga -> EventBus : publish(OrderCreated)
+
+OrderSaga -> Inventory : reserve()
+Inventory --> OrderSaga : success
+
+OrderSaga -> EventBus : publish(PaymentRequested)
+EventBus -> PaymentSvc : PaymentRequested
+
+PaymentSvc -> PaymentSvc : charge()
+PaymentSvc -> EventBus : publish(PaymentSucceeded)
+
+EventBus -> OrderSaga : PaymentSucceeded
+OrderSaga -> OrderSaga : markPaid()
+OrderSaga -> EventBus : publish(OrderCompleted)
+EventBus -> NotificationSvc : sendEmail()
+@enduml
 ```
 ![alt](https://github.com/nfigay/training/blob/main/img/sagaSequence.svg)
 
@@ -4084,6 +4596,21 @@ Le MBSE moderne est agile : modèles vivants, synchronisés avec le code, évolu
 ```
 **PlantUML** :
 ```
+@startuml
+skinparam rectangle {
+    BackgroundColor LightBlue
+    BorderColor DarkBlue
+    Shadowing true
+}
+
+rectangle "PENSÉE SYSTÉMIQUE (De Rosnay)" {
+    rectangle "1. GLOBALITÉ : Le tout ≠ somme des parties"
+    rectangle "2. INTERACTION : Relations > éléments"
+    rectangle "3. ORGANISATION : Structure ↔ fonction"
+    rectangle "4. COMPLEXITÉ : Propriétés émergentes"
+    rectangle "5. HIÉRARCHIE : Niveaux d'abstraction"
+}
+@enduml
 ```
 
 ![alt](https://github.com/nfigay/training/blob/main/img/deRosnay.svg)
