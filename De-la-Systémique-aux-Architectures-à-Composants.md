@@ -757,6 +757,32 @@ public class GestionCompteBean implements GestionCompteLocal {
 │  └─────────────────────────────┘  │
 └───────────────────────────────────┘
 ```
+**PlantUML** :
+```
+@startuml
+skinparam componentStyle rectangle
+
+package "EJB Container" {
+
+  component "Interceptors Chain" as Interceptors
+  note right of Interceptors
+    Security
+    Transaction
+    Monitoring
+  end note
+
+  component "EJB Instance Pool" as Pool
+  note right of Pool
+    Lifecycle management
+    State management
+  end note
+
+  Interceptors --> Pool : invokes
+
+}
+@enduml
+
+```
 
 ![alt](https://github.com/nfigay/training/blob/main/img/EJBContainer.svg)
 
