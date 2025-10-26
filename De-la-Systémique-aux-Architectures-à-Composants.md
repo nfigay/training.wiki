@@ -602,7 +602,9 @@ end note
 
 @enduml
 ```
+
 ![alt](https://github.com/nfigay/training/blob/main/img/compteService.svg)
+
 
 **Met en évidence** : séparation des rôles/préoccupations
 
