@@ -889,6 +889,10 @@ Diagramme de classes
 │ CompteEpargne│
 └──────────────┘
 ```
+**PlantUML** :
+```
+```
+
 ![alt](https://github.com/nfigay/training/blob/main/img/diagrammeDeClassesSystemeBancaire.svg)
 
 **Limites visibles** :
@@ -917,6 +921,10 @@ Diagramme de composants
 │ JpaPersistence  │  │ KafkaEvents     │
 └─────────────────┘  └─────────────────┘
     Interchangeable       Interchangeable
+```
+
+**PlantUML** :
+```
 ```
 
 ![alt](https://github.com/nfigay/training/blob/main/img/systemeBancairesComposants.svg)
@@ -952,6 +960,10 @@ Diagramme de composants
 │  - Connection Pool                       │
 └──────────────────────────────────────────┘
 ```
+**PlantUML** :
+```
+```
+
 ![alt](https://github.com/nfigay/training/blob/main/img/systemeBancaireVueComposants.svg)
 
 ### 6.3 Modélisation MBSE/EA
@@ -983,6 +995,10 @@ Diagramme de composants
 │  - Réseaux: Load balancer               │
 └─────────────────────────────────────────┘
 ```
+**PlantUML** :
+```
+```
+
 ![alt](https://github.com/nfigay/training/blob/main/img/niveauxArchiMate.svg)
 
 
@@ -1188,6 +1204,10 @@ Pour maîtriser la complexité des systèmes modernes :
 │  - Services externes                    │
 └─────────────────────────────────────────┘
 ```
+**PlantUML** :
+```
+```
+
 ![alt](https://github.com/nfigay/training/blob/main/img/couchesVues.svg)
 
 **Caractéristiques clés** :
@@ -1237,6 +1257,10 @@ Pour maîtriser la complexité des systèmes modernes :
          └──────────────────────────────────┘
               Interchangeables
 ```
+**PlantUML** :
+```
+```
+
 ![alt](https://github.com/nfigay/training/blob/main/img/architectureHexagonale.svg)
 
 ### 8.3 Patterns architecturaux systémiques
@@ -1359,6 +1383,10 @@ public class FraudeDetectionListener {
                      └─────────────────┘ └─────────────┘ └──────────────┘
                         Indépendants      Indépendants    Indépendants
 ```
+**PlantUML** :
+```
+```
+
 ![alt](https://github.com/nfigay/training/blob/main/img/architectureEvenementielle.svg)
 
 **Bénéfices systémiques** :
@@ -1394,6 +1422,10 @@ public class FraudeDetectionListener {
 │  └──────────────────────────────────────┘   │
 └─────────────────────────────────────────────┘
 ```
+**PlantUML** :
+```
+```
+
 ![alt](https://github.com/nfigay/training/blob/main/img/CQRS.svg)
 
 **Code illustratif** :
@@ -1502,6 +1534,10 @@ public class CompteQueryHandler {
 │  - Kubernetes pour orchestration            │
 └─────────────────────────────────────────────┘
 ```
+**PlantUML** :
+```
+```
+
 ![alt](https://github.com/nfigay/training/blob/main/img/tracabilite.svg)
 
 ### 8.5 Checklist pour architectes
@@ -1581,6 +1617,10 @@ public class CompteQueryHandler {
 │  └──────────────────────────────────┘  │
 └────────────────────────────────────────┘
 ```
+**PlantUML** :
+```
+```
+
 ![alt](https://github.com/nfigay/training/blob/main/img/exempleDAPR.svg)
 
 **Bénéfices** : Séparation radicale métier/technique, similaire à CCM
@@ -1729,6 +1769,9 @@ public class JpaCompteRepository implements ICompteRepository {
 │  Interchangeable  Interchangeable           │
 └─────────────────────────────────────────────┘
 ```
+**PlantUML** :
+```
+```
 ![alt](https://github.com/nfigay/training/blob/main/img/diagrammeSolution.svg)
 
 #### Plan de migration
@@ -1867,6 +1910,9 @@ Complexité croissante
 │ Systèmes de     │  → Émergence, résilience
 │ systèmes        │    Architecture distribuée
 └─────────────────┘
+```
+**PlantUML** :
+```
 ```
 ![alt](https://github.com/nfigay/training/blob/main/img/syntheseParadigmes.svg)
 
@@ -2110,6 +2156,9 @@ Système de systèmes bancaire
 │  Détection de patterns de fraude par           │
 │  corrélation d'événements multi-composants     │
 └────────────────────────────────────────────────┘
+```
+**PlantUML** :
+```
 ```
 ![alt](https://github.com/nfigay/training/blob/main/img/vueLogique.svg)
 
@@ -2373,6 +2422,9 @@ public class FraudeEventListener {
 │  └───────────────────────────────────────────────┘  │
 └─────────────────────────────────────────────────────┘
 ```
+**PlantUML** :
+```
+```
 ![alt](https://github.com/nfigay/training/blob/main/img/vueDeploiement.svg)
 
 ##### Bénéfices obtenus
@@ -2491,6 +2543,9 @@ public class OrderManager extends BaseEntity
 ┌────────▼─────────┐  ┌────────▼─────────┐  ┌───────▼──────────┐
 │ NotificationSvc  │  │ AnalyticsService │  │ FraudService     │
 └──────────────────┘  └──────────────────┘  └──────────────────┘
+```
+**PlantUML** :
+```
 ```
 
 ![alt](https://github.com/nfigay/training/blob/main/img/vueComposants.svg)
@@ -2704,6 +2759,9 @@ Client    OrderSaga    Inventory    PaymentSvc    EventBus      NotificationSvc
   │           │            │             │            ├───────────────▶│
   │           │            │             │            │  sendEmail()   │
   │           │            │             │            │                │
+```
+**PlantUML** :
+```
 ```
 ![alt](https://github.com/nfigay/training/blob/main/img/sagaSequence.svg)
 
@@ -4024,6 +4082,10 @@ Le MBSE moderne est agile : modèles vivants, synchronisés avec le code, évolu
 │  5. HIÉRARCHIE : Niveaux d'abstraction          │
 └─────────────────────────────────────────────────┘
 ```
+**PlantUML** :
+```
+```
+
 ![alt](https://github.com/nfigay/training/blob/main/img/deRosnay.svg)
 
 ### Checklist architecture à composants
