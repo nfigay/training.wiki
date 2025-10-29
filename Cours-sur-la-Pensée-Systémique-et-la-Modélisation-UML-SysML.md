@@ -1,4 +1,4 @@
-# Retranscription de l'enregistrement de la session 3 du cours en style écrit
+# Retranscription de l'enregistrement de la session 3 du cours "Introduction UML" en style écrit
 
 ## Introduction et présentation de l'outil Reveal.js
 
