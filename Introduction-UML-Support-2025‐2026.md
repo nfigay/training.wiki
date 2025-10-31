@@ -458,12 +458,20 @@ Note: introduire une vidéo qui montre dynamiquement le contenu du modèle, et s
 
 ### 3.3 Analogie : Carte vs GPS
 
-- **Carte papier = Dessin**  
-  Statique, vue unique, pas de calcul d'itinéraire.
-- **GPS = Modèle**  
-  Données structurées, multiples vues, calcul d'itinéraire automatique, navigation interactive.
-- **UML = GPS**  
-  UML devient le GPS de votre système informatique : exploration dynamique et cohérence garantie.
+- **Carte papier = Dessin classique (Gutenberg)**  
+  Statique, vue unique, pas de calcul d'itinéraire.  
+  Exemple : PowerPoint, Visio, draw.io
+
+- **UML = Diagrammes statiques formalisés (Gutenberg)**  
+  Formalisation des systèmes, génération de diagrammes, validation de cohérence, préparation de documentation ou de code.  
+  Toujours principalement des représentations statiques.  
+  Exemple : PlantUML, MagicDraw, Papyrus, Modelio
+
+- **GPS = Cartographie sémantique (progrès)**  
+  Données structurées, vues multiples, navigation interactive, calcul d’itinéraire automatique.  
+  Permet d’explorer dynamiquement le système et de naviguer selon le contexte.  
+  Limitation : certains aspects visuels, comme les ports des composants, ne sont pas toujours représentés.  
+  Exemple : ArchiCG
 
 ---
 
