@@ -411,7 +411,7 @@ left to right direction
 
 #### 3.2 Démonstration : Le même modèle, différentes vues
 
-*Le même élément "Opérateur" et "SCADA" apparaît dans les 3 vues $\rightarrow$ cohérence garantie par le modèle sous-jacent.*
+*Le même élément "Opérateur" et "SCADA" apparaît dans les 3 vues → cohérence garantie par le modèle sous-jacent.*
 
 **Vue 1 : Diagramme de cas d'utilisation (pour le client)**
 ```plantuml
