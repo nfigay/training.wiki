@@ -1,0 +1,112 @@
+# 📚 Introduction à UML pour Ingénieurs Non-Informaticiens
+
+## Support de cours complet
+
+**Auteur :** Dr. Nicolas FIGAY  
+**Public :** Ingénieurs multidisciplinaires (géothermie, eau, pharmaceutique, automatique, etc.)  
+**Durée :** 10 séances $\times$ 3h = 30h  
+**Prérequis :** Aucun (pas de programmation requise)
+
+---
+
+## Table des matières
+
+**PARTIE 1 : FONDATIONS ET CONTEXTE**
+* Séance 1 : UML pour votre métier d'ingénieur
+* Séance 2 : Systémique, paradigmes et premiers modèles
+
+**PARTIE 2 : DIAGRAMMES STRUCTURELS**
+* Séance 3 : Diagrammes de classes - Modéliser les données métier
+* Séance 4 : Diagrammes de composants - Architecture logicielle
+* Séance 5 : Déploiement et organisation modulaire
+
+**PARTIE 3 : DIAGRAMMES COMPORTEMENTAUX**
+* Séance 6 : Diagrammes d'activités - Modéliser les processus
+* Séance 7 : Diagrammes de séquence - Les interactions
+* Séance 8 : Diagrammes d'états - Cycles de vie
+
+**PARTIE 4 : STANDARDS ET INTEROPÉRABILITÉ**
+* Séance 9 : Standards métier et ontologies
+* Séance 10 : Projet intégré et synthèse
+
+**ANNEXES**
+* Glossaire UML
+* Syntaxe PlantUML
+* Comparaison des outils
+* Ressources et références
+
+---
+
+# PARTIE 1 : FONDATIONS ET CONTEXTE
+
+## Séance 1 : UML pour votre métier d'ingénieur
+
+**Durée :** 3h  
+**Objectifs :**
+* Comprendre pourquoi UML est pertinent pour des ingénieurs non-informaticiens
+* Découvrir les systèmes d'information dans vos domaines techniques
+* Premiers pas avec la modélisation UML
+
+### 1. Introduction : Qui êtes-vous et pourquoi UML ? (45 min)
+
+#### 1.1 Votre profil d'ingénieur
+
+Vous êtes ingénieurs dans des domaines variés :
+* **Géothermie :** Exploitation de centrales, géologie, thermodynamique
+* **Gestion de l'eau :** Réseaux, qualité, traçabilité, conformité réglementaire
+* **Pharmaceutique :** Process de fabrication, contrôle qualité, traçabilité
+* **Automatique :** Systèmes de contrôle, SCADA, supervision industrielle
+* **Autres domaines techniques :** Énergie, environnement, bâtiment, etc.
+
+**Question essentielle :** Pourquoi un cours sur UML (**Unified Modeling Language**) ?
+
+#### 1.2 La révolution numérique dans l'industrie
+
+| Époque | Hier (années 1980-2000) | Aujourd'hui (années 2020+) | Demain (années 2030+) |
+|:---|:---|:---|:---|
+| **Outils** | Plans papier, calculs manuels ou sur tableur | **Jumeaux numériques** (Digital Twins), IoT, Cloud | Systèmes autonomes, Cyber-systèmes (ville intelligente) |
+| **Données** | Fichiers isolés | Données temps réel, **Interopérabilité** | Collaboration homme-machine avancée |
+| **Expertise** | Dans la tête des personnes | Optimisation par IA/ML, maintenance prédictive | - |
+
+#### 1.3 Les systèmes d'information dans VOS domaines
+
+##### Exemple 1 : Station géothermique
+
+PlantUML:
+
+```
+@startuml Station_Geothermique_Architecture_Final
+skinparam monochrome true
+skinparam shadowing false
+skinparam titleFontSize 20
+
+title STATION GÉOTHERMIQUE
+
+' 1. Regroupement Physique / Numérique et déclaration des composants
+package "Monde Physique" {
+    component "Pompes et Échangeurs" as PE
+    component "Capteurs" as CPT
+    component "Automates PLC" as PLC
+    component "Opérateurs" as OP
+    component "Maintenance Terrain" as MAINT
+    component "Direction" as DIR
+}
+
+package "Monde Numérique" {
+    component "Modèles Thermodynamiques" as MT
+    component "Base de Données Temps Réel" as BDD
+    component "Système SCADA" as SCADA
+    component "Interface Supervision" as IS
+    component "GMAO (Gestion Maintenance)" as GMAO
+    component "Tableaux de bord" as TDB
+}
+
+' 2. Lignes de corrélation bidirectionnelles
+PE <--> MT : Échange / Simulation
+CPT <--> BDD : Acquisition / Stockage
+PLC <--> SCADA : Contrôle / Supervision
+OP <--> IS : Interaction / Commande
+MAINT <--> GMAO : Ordres / Rapports
+DIR <--> TDB : Pilotage / Décision
+@enduml
+```
