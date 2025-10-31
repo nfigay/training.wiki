@@ -475,37 +475,63 @@ Note: introduire une vidéo qui montre dynamiquement le contenu du modèle, et s
 
 ---
 
+
 ## 4. Installation et prise en main des outils (60 min)
 
 ### 4.1 Panorama des outils disponibles
 
-| Catégorie | Outils de dessin | Ateliers de modélisation (vrai UML) |
-|:----------|:----------------|:----------------------------------|
-| **Exemples** | PowerPoint, Visio, draw.io | PlantUML, Mermaid, MagicDraw/Cameo, Enterprise Architect, Papyrus, Modelio |
-| **Usage** | Croquis rapides, présentation | Diagrammes versionnés, documentation, projets industriels, modélisation sérieuse |
-| **Avantages** | Simplicité | Modèle complet, cohérence, génération, simulation |
-| **Limites** | Pas de modèle, pas de cohérence | Courbe d'apprentissage, coût (sauf gratuits), positionnement limité |
+| Catégorie | Outils de dessin | Ateliers de modélisation UML | Cartographie sémantique |
+|:----------|:----------------|:----------------------------|:-----------------------|
+| **Exemples** | PowerPoint, Visio, draw.io | PlantUML, MagicDraw, Sparx EA, Papyrus, Modelio | ArchiCG |
+| **Usage** | Croquis rapides, présentation | Diagrammes versionnés, documentation, projets industriels, modélisation sérieuse | Exploration dynamique et contextuelle des systèmes, navigation interactive |
+| **Avantages** | Simplicité, rapidité | Formalisation, cohérence, génération, documentation | Navigation interactive, multiples vues, analyse sémantique |
+| **Limites** | Pas de modèle, pas de cohérence | Principalement statique, positionnement limité | Ports des composants non toujours visibles, courbe d’apprentissage |
+
+---
 
 ### 4.2 Stratégie pour ce cours
 
-- Nous utiliserons **PlantUML** pour la rapidité.
-- Nous explorerons également des versions gratuites d'ateliers (Papyrus / Modelio) pour comprendre la différence entre **dessin** et **modélisation**.
+- Utilisation de **PlantUML** pour des diagrammes rapides et versionnés.  
+- Découverte de **MagicDraw** et **Sparx EA** pour ateliers UML sérieux.  
+- Exploration de la **cartographie sémantique avec ArchiCG** pour navigation dynamique et analyse contextuelle.
 
-### 4.3 Installation PlantUML (tous)
+---
 
-- **Option A : PlantUML en ligne (le plus simple)**  
-  Utiliser : [https://www.plantuml.com/plantuml/](https://www.plantuml.com/plantuml/)
-- **Option B : VSCode + Extension (recommandé)**  
+### 4.3 Installation / utilisation des outils PlantUML
+
+- **Option A : PlanText (en ligne, simple)**  
+  Accéder à [https://www.planttext.com/](https://www.planttext.com/)  
+  Permet de saisir du texte PlantUML et de générer instantanément les diagrammes.
+
+- **Option B : Kroki.io (en ligne / intégrable)**  
+  Accéder à [https://kroki.io/](https://kroki.io/)  
+  Permet de générer des diagrammes UML (PlantUML, Mermaid, Graphviz, etc.) à partir de texte brut, utilisable dans des pages web ou documents.
+
+- **Option C : VSCode + Extension (recommandé)**  
   Installer VSCode, l’extension PlantUML (jebbs.plantuml) et Java.
-- **Option C : IntelliJ IDEA + Plugin**
+
+- **Option D : IntelliJ IDEA + Plugin**
+
+---
 
 ### 4.4 Premier diagramme PlantUML (exercice guidé)
 
 **Exercice :** Station géothermique simple.  
 
-**Consigne :** Créer un diagramme de **cas d'utilisation** avec PlantUML.
+**Consigne :** Créer un diagramme de **cas d'utilisation** avec PlantUML ou PlanText/Kroki.io.  
 
-
-
-
-
+**Exemple minimal :**
+```plantuml
+@startuml
+left to right direction
+actor Opérateur
+actor Superviseur
+rectangle "Système SCADA" {
+  (Surveiller production)
+  (Déclencher alarme)
+  (Générer rapport)
+}
+Opérateur --> (Surveiller production)
+Opérateur --> (Déclencher alarme)
+Superviseur --> (Générer rapport)
+@enduml
