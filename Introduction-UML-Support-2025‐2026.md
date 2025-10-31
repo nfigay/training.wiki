@@ -397,12 +397,13 @@ left to right direction
 
 #### 3.1 La différence cruciale
 
-| DESSINER (PowerPoint, Visio) | MODÉLISER (Atelier UML) | PRODUCTION Text → Dessin (PlantUML) |
+| DESSINER (PowerPoint, Visio) | PRODUCTION Text → Dessin (PlantUML) | MODÉLISER (Atelier UML) |
 |:---|:---|:---|
-| Fichier contient : rectangle, texte, flèche, position (x, y). | Fichier contient : **Actor** "Opérateur", **UseCase** "Surveiller production", **Association**. | Exemple PlantUML :<br>```\n@startuml\nActor Operateur\nUseCase "Surveiller production"\nOperateur --> "Surveiller production"\n@enduml\n``` |
-| **Problèmes :**<br>❌ L'ordinateur ne "comprend" pas la sémantique.<br>❌ Modification manuelle partout.<br>❌ Impossible de vérifier la cohérence. | **Avantages :**<br>✅ L'ordinateur comprend la **SÉMANTIQUE**.<br>✅ Un élément sur plusieurs diagrammes → **modification unique**.<br>✅ Vérification de cohérence automatique.<br>✅ Génération documentation, code, tests. | **Avantages :**<br>✅ Texte clair et réutilisable<br>✅ Génération automatique du diagramme<br>✅ Cohérence assurée avec le modèle texte |
-| **Exemples typiques :**<br>- Diagrammes créés sur PowerPoint ou Visio<br>- Fichiers dispersés et non reliés | **Exemples typiques :**<br>- Diagrammes UML dans un atelier dédié<br>- Modèles centralisés avec liens automatiques | **Exemples typiques :**<br>- PlantUML<br>- Mermaid<br>- Graphviz DOT |
-| **Conséquences :**<br>- Risque d'erreurs humaines<br>- Temps de maintenance élevé | **Conséquences :**<br>- Cohérence assurée<br>- Maintenance plus rapide<br>- Base pour documentation/code/tests | **Conséquences :**<br>- Diagrammes générés automatiquement<br>- Réduction des erreurs<br>- Facilité d’intégration dans la documentation |
+| Fichier contient : rectangle, texte, flèche, position (x, y). | Exemple texte :<br>```\n@startuml\nActor Operateur\nUseCase "Surveiller production"\nOperateur --> "Surveiller production"\n@enduml\n``` | Fichier contient : **Actor** "Opérateur", **UseCase** "Surveiller production", **Association**. |
+| **Problèmes :**<br>❌ L'ordinateur ne "comprend" pas la sémantique.<br>❌ Modification manuelle partout.<br>❌ Impossible de vérifier la cohérence. | **Problèmes :**<br>❌ Nécessite de connaître la syntaxe (PlantUML, Mermaid)<br>❌ Peu visuel directement pour présentation<br>❌ Besoin d’outil pour générer l’image | **Problèmes :**<br>❌ Courbe d’apprentissage plus élevée<br>❌ Atelier UML parfois complexe pour débutants<br>❌ Diagrammes graphiques encore nécessaires pour la communication |
+| **Avantages :**<br>✅ Facile à créer rapidement<br>✅ Visible et intuitif pour présentation | **Avantages :**<br>✅ Diagrammes générés automatiquement à partir du texte<br>✅ Cohérence assurée avec le modèle texte<br>✅ Modification unique sur plusieurs diagrammes<br>✅ Réutilisable dans documentation/code | **Avantages :**<br>✅ L’ordinateur comprend la **SÉMANTIQUE**.<br>✅ Vérification de cohérence automatique.<br>✅ Base pour documentation, code et tests |
+| **Exemples typiques :**<br>- PowerPoint<br>- Visio<br>- Dessins manuels | **Exemples typiques :**<br>- PlantUML<br>- Mermaid<br>- Graphviz DOT | **Exemples typiques :**<br>- Atelier UML<br>- Modèles centralisés<br>- Diagrammes reliés |
+| **Conséquences :**<br>- Risque d'erreurs humaines<br>- Temps de maintenance élevé | **Conséquences :**<br>- Diagrammes fiables et cohérents<br>- Réduction des erreurs humaines<br>- Génération rapide pour documentation et présentation | **Conséquences :**<br>- Cohérence assurée<br>- Maintenance plus rapide<br>- Base solide pour documentation/code/tests |
 
 
 
