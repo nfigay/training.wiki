@@ -522,16 +522,37 @@ Note: introduire une vidéo qui montre dynamiquement le contenu du modèle, et s
 
 **Exemple minimal :**
 ```plantuml
-@startuml
-left to right direction
-actor Opérateur
-actor Superviseur
-rectangle "Système SCADA" {
-  (Surveiller production)
-  (Déclencher alarme)
-  (Générer rapport)
+@startuml Station_Geothermie
+title Système de supervision - Station géothermique
+
+' Définir les acteurs
+actor Exploitant
+actor Technicien
+actor "Système de \nreporting" as Reporting
+
+' Définir le système
+rectangle "SCADA Station" {
+  usecase "Surveiller températures" as UC1
+  usecase "Démarrer production" as UC2
+  usecase "Arrêter production" as UC3
+  usecase "Déclencher alarme" as UC4
+  usecase "Générer rapport quotidien" as UC5
 }
-Opérateur --> (Surveiller production)
-Opérateur --> (Déclencher alarme)
-Superviseur --> (Générer rapport)
+
+' Définir les associations
+Exploitant --> UC1
+Exploitant --> UC2
+Exploitant --> UC3
+Technicien --> UC4
+UC5 --> Reporting : <<extend>>
+
+' Notes
+note right of UC1
+  Température fluide géothermal
+  Température échangeur
+  Température réseau chauffage
+end note
 @enduml
+```
+<img width="1324" height="425" alt="image" src="https://github.com/user-attachments/assets/28aaa5b7-e760-4bc1-804e-2fdc29340a65" />
+
