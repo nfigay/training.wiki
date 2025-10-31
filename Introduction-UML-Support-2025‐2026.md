@@ -371,4 +371,57 @@ left to right direction
 ```
 <img width="790" height="1490" alt="Diagrammes UML" src="https://github.com/user-attachments/assets/31e49e65-7f26-4153-bee7-38cddf5d2dcc" />
 
+##### Diagrammes de STRUCTURE (statiques)
+1.  **Classes :** Modéliser les entités métier et leurs relations
+2.  **Objets :** Instances concrètes (snapshot à un instant t)
+3.  **Paquetages :** Organisation modulaire
+4.  **Composants :** Architecture logicielle (briques réutilisables)
+5.  **Déploiement :** Infrastructure (serveurs, réseau)
+6.  **Structure composite :** Parties internes d'un élément
+7.  **Profil :** Extension d'UML (créer son propre langage)
+
+##### Diagrammes de COMPORTEMENT (dynamiques)
+8.  **Cas d'utilisation :** QUI fait QUOI avec le système
+9.  **Activités :** Workflows, algorithmes, processus
+10. **États :** Cycles de vie (états + transitions)
+11. **Séquence :** Interactions ordonnées dans le temps
+12. **Communication :** Interactions focalisées sur les liens
+13. **Vue d'ensemble interaction :** Combinaison activités + interactions
+14. **Timing :** Contraintes temporelles précises
+
+**Note :** On se concentrera sur les 8 essentiels pour votre métier (Classes, Composants, Déploiement, Cas d'utilisation, Activités, États, Séquence, Paquetages).
+
+---
+
+### 3. Modéliser vs Dessiner : Concept fondamental (45 min)
+
+#### 3.1 La différence cruciale
+
+| DESSINER (PowerPoint, Visio) | MODÉLISER (Atelier UML) |
+|:---|:---|
+| Fichier contient : rectangle, texte, flèche, position (x, y). | Fichier contient : **Actor** "Opérateur", **UseCase** "Surveiller production", **Association**. |
+| **Problèmes :** ❌ L'ordinateur ne "comprend" pas la sémantique. ❌ Modification manuelle partout. ❌ Impossible de vérifier la cohérence. | **Avantages :** ✅ L'ordinateur comprend la **SÉMANTIQUE**. ✅ Un élément sur plusieurs diagrammes $\rightarrow$ **modification unique**. ✅ Vérification de cohérence automatique. ✅ Génération documentation, code, tests. |
+
+#### 3.2 Démonstration : Le même modèle, différentes vues
+
+*Le même élément "Opérateur" et "SCADA" apparaît dans les 3 vues $\rightarrow$ cohérence garantie par le modèle sous-jacent.*
+
+**Vue 1 : Diagramme de cas d'utilisation (pour le client)**
+```plantuml
+@startuml
+left to right direction
+actor Opérateur
+actor Superviseur
+rectangle "Système SCADA" {
+  (Surveiller production)
+  (Déclencher alarme)
+  (Générer rapport)
+}
+Opérateur --> (Surveiller production)
+Opérateur --> (Déclencher alarme)
+Superviseur --> (Générer rapport)
+@enduml
+```
+
+
 
