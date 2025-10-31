@@ -174,7 +174,8 @@ REP <--> TRT : Données / Rapports ARS
 
 @enduml
 ```
-<img width="1646" height="831" alt="Réseau de distribution d'eau" src="https://github.com/user-attachments/assets/69a311e7-4826-44db-b7fb-9ea96d2684de" />
+<img width="1646" height="738" alt="Réseau de distribution eau" src="https://github.com/user-attachments/assets/528980d3-3055-49f2-907d-ea309380dcac" />
+
 
 **Défi d'interopérabilité :**
 * Fournisseurs différents (Schneider, Siemens, etc.)
