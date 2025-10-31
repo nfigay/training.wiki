@@ -175,3 +175,75 @@ REP <--> TRT : Données / Rapports ARS
 @enduml
 ```
 <img width="1646" height="831" alt="Réseau de distribution d'eau" src="https://github.com/user-attachments/assets/69a311e7-4826-44db-b7fb-9ea96d2684de" />
+
+**Défi d'interopérabilité :**
+* Fournisseurs différents (Schneider, Siemens, etc.)
+* Standards différents (Modbus, OPC-UA, etc.)
+* Données géographiques (GML, Shapefile)
+* Réglementation (format imposé pour autorités)
+
+##### Exemple 3 : Ligne de production pharmaceutique
+
+PlantUML
+
+```
+@startuml Ligne_Production_Medicaments
+skinparam monochrome true
+skinparam shadowing false
+skinparam titleFontSize 20
+title LIGNE DE PRODUCTION MÉDICAMENTS
+
+' Orientation générale
+left to right direction
+
+' =====================================================
+' 1. Processus Physique
+' =====================================================
+package "Processus Physique" {
+    component "Formulation" as FOR
+    component "Mélange" as MEL
+    component "Conditionnement" as COND
+    component "Contrôle Qualité" as CQ
+
+    ' Flux du processus
+    FOR --> MEL : Formulation
+    MEL --> COND : Mélange
+    COND --> CQ : Conditionnement
+}
+
+' =====================================================
+' 2. Exigences
+' =====================================================
+package "Exigences" {
+    note as NOTE1
+    • BPF (Bonnes Pratiques de Fabrication)
+    • Traçabilité complète (lot → ingrédients → équipements)
+    • Validation process
+    • Gestion déviations
+    end note
+}
+
+' =====================================================
+' 3. Systèmes Informatiques
+' =====================================================
+package "Systèmes Informatiques" {
+    component "MES\n(Manufacturing Execution System)" as MES
+    component "LIMS\n(Laboratory Information Management System)" as LIMS
+    component "ERP\n(Gestion stocks, achats)" as ERP
+    component "Système Qualité\n(Non-conformités)" as QUAL
+    component "Archivage électronique\n(21 CFR Part 11)" as ARCH
+}
+
+' =====================================================
+' 4. Relations entre systèmes et processus
+' =====================================================
+MES <--> FOR : Pilotage / Suivi production
+LIMS <--> CQ : Analyses / Résultats
+ERP <--> COND : Ordres / Stocks
+QUAL <--> CQ : Déviations / Validation
+ARCH <--> QUAL : Traçabilité réglementaire
+
+@enduml
+```
+
+<img width="1832" height="841" alt="Ligne de production médicaments" src="https://github.com/user-attachments/assets/9d2d2bc8-a4e7-41af-ae7d-88fcc05e24c5" />
