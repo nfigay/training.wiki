@@ -556,3 +556,70 @@ end note
 ```
 <img width="1324" height="425" alt="image" src="https://github.com/user-attachments/assets/28aaa5b7-e760-4bc1-804e-2fdc29340a65" />
 
+# À propos de PlantUML
+
+PlantUML est un outil open-source permettant de générer des diagrammes UML à partir de **texte simple**. Il est particulièrement adapté pour l’enseignement et la modélisation rapide, sans nécessiter d’interface graphique complexe.
+
+---
+
+## 1. Version actuelle
+
+- **Dernière version stable :** v1.2025.9
+- Site officiel : [https://plantuml.com](https://plantuml.com)
+- Compatible avec les principaux types de diagrammes UML :  
+  Cas d’utilisation, Classes, Objets, Activités, Composants, Déploiement, États, Séquence, Timing, Vue d’ensemble, etc.
+
+> ⚠️ PlantUML ne garantit pas la conformité complète à UML 2.5 standardisé, mais il couvre tous les diagrammes essentiels pour l’ingénierie et les systèmes industriels.
+
+---
+
+## 2. Support UML et limitations
+
+- PlantUML permet de générer la **plupart des diagrammes UML courants**, utiles dans un contexte pédagogique ou industriel.
+- **Ports :** supportés pour les composants et les classes.  
+- **Stéréotypes :** peuvent être reproduits **textuellement** via la syntaxe `<<stereotype>>`.
+- **Limites à connaître :**  
+  - Certaines extensions UML ou stéréotypes très spécifiques peuvent ne pas être rendus graphiquement.  
+  - Alignement et mise en forme graphique fine peuvent être limités.  
+  - PlantUML produit principalement des diagrammes **statiques**, donc moins adaptés aux représentations interactives et exploratoires.
+
+---
+
+## 3. Syntaxe et génération de diagrammes
+
+- Pour produire un diagramme PlantUML, il faut **connaître la syntaxe correcte** pour chaque type de diagramme.  
+- Des outils peuvent **aider à générer le texte** (par exemple des LLM ou assistants en ligne), mais :  
+  - Ils produisent souvent des **erreurs de syntaxe** ou des constructions non compilables.  
+  - Ils peuvent ignorer **les détails précis du support UML**, par exemple la gestion des ports ou certains stéréotypes.  
+  - L’usage reste donc pédagogique : vérifier et corriger manuellement le texte généré.  
+
+> ✅ Pour les étudiants : la pratique directe de la syntaxe renforce la compréhension de la structure UML et la cohérence des diagrammes.
+
+---
+
+## 4. Usage pédagogique et complémentarité
+
+- PlantUML se situe dans le **monde de Gutenberg**, c’est-à-dire la production de documents et diagrammes statiques.  
+- Pour des besoins de **visualisation interactive et exploration contextuelle**, il faudra envisager des outils complémentaires comme **ArchicG** (cartographie sémantique dynamique).  
+- Pour la génération de diagrammes PlantUML par les étudiants :  
+  - **Exercice pédagogique :** produire le texte UML à la main, puis générer le diagramme.  
+  - **Outils complémentaires :** LLMs peuvent aider à générer ou corriger le texte PlantUML à partir d’une description métier, mais **la vérification et la correction restent nécessaires**.  
+
+---
+
+### 🔹 Résumé
+
+| Caractéristique | Détails |
+|-----------------|---------|
+| Version stable | v1.2025.9 |
+| Types de diagrammes supportés | Cas d’utilisation, Classes, Objets, Activités, Composants, Déploiement, États, Séquence, Timing |
+| Ports | Supportés |
+| Stéréotypes | Reproductibles textuellement |
+| Limites | Pas de visualisation interactive, alignement fin limité, certaines extensions UML 2.5 manquantes |
+| Syntaxe | Connaissance nécessaire pour produire des diagrammes corrects |
+| Aide possible | LLMs ou assistants en ligne, mais syntaxe parfois incorrecte ou support partiel |
+| Usage pédagogique | Vérification de cohérence, génération de diagrammes statiques à partir de texte, exercices de modélisation guidés |
+
+> 💡 Astuce : utiliser PlantUML conjointement avec des ateliers de modélisation (MagicDraw, Sparx EA) et ArchicG pour couvrir les besoins statiques et dynamiques.
+
+
