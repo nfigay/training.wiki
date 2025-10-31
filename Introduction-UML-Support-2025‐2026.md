@@ -400,21 +400,10 @@ left to right direction
 | DESSINER (PowerPoint, Visio) | MODÉLISER (Atelier UML) |
 |:---|:---|
 | Fichier contient : rectangle, texte, flèche, position (x, y). | Fichier contient : **Actor** "Opérateur", **UseCase** "Surveiller production", **Association**. |
-| **Problèmes :** 
+| **Problèmes :**<br>❌ L'ordinateur ne "comprend" pas la sémantique.<br>❌ Modification manuelle partout.<br>❌ Impossible de vérifier la cohérence. | **Avantages :**<br>✅ L'ordinateur comprend la **SÉMANTIQUE**.<br>✅ Un élément sur plusieurs diagrammes → **modification unique**.<br>✅ Vérification de cohérence automatique.<br>✅ Génération documentation, code, tests. |
+| **Exemples typiques :**<br>- Diagrammes créés sur PowerPoint ou Visio<br>- Fichiers dispersés et non reliés | **Exemples typiques :**<br>- Diagrammes UML dans un atelier dédié<br>- Modèles centralisés avec liens automatiques |
+| **Conséquences :**<br>- Risque d'erreurs humaines<br>- Temps de maintenance élevé | **Conséquences :**<br>- Cohérence assurée<br>- Maintenance plus rapide<br>- Base pour documentation/code/tests |
 
-❌ L'ordinateur ne "comprend" pas la sémantique. 
-
-❌ Modification manuelle partout. 
-
-❌ Impossible de vérifier la cohérence. | **Avantages :** 
-
-✅ L'ordinateur comprend la **SÉMANTIQUE**. 
-
-✅ Un élément sur plusieurs diagrammes $\rightarrow$ **modification unique**. 
-
-✅ Vérification de cohérence automatique. 
-
-✅ Génération documentation, code, tests. |
 
 #### 3.2 Démonstration : Le même modèle, différentes vues
 
