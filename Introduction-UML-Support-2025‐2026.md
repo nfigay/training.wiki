@@ -429,6 +429,7 @@ Opérateur --> (Déclencher alarme)
 Superviseur --> (Générer rapport)
 @enduml
 ```
+<img width="345" height="249" alt="image" src="https://github.com/user-attachments/assets/49c900c6-215b-406d-9f59-930a88441020" />
 
 
 
