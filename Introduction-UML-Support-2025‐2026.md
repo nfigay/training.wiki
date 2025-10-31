@@ -330,3 +330,45 @@ $\rightarrow$ Validation **AVANT** développement $\rightarrow$ Économie de 80k
 * **Utilisé dans :** aéronautique, automobile, défense, spatial
 
 #### 2.3 Les 14 diagrammes d'UML 2.5
+
+```
+@startuml UML_25_Arborescence_Compact
+skinparam monochrome true
+skinparam shadowing false
+skinparam titleFontSize 20
+title UML 2.5 - Diagrammes (Compact)
+
+' Orientation horizontale pour compacité
+left to right direction
+
+' Racine
+[UML 2.5 DIAGRAMMES]
+
+' Structure
+[UML 2.5 DIAGRAMMES] --> [STRUCTURE]
+
+[STRUCTURE] --> [Classes\nModélise les entités et leurs relations]
+[STRUCTURE] --> [Objets\nInstances concrètes de classes]
+[STRUCTURE] --> [Composants\nOrganise logiciels et modules]
+[STRUCTURE] --> [Packages\nRegroupement modulaire]
+[STRUCTURE] --> [Déploiement\nConfiguration matérielle/logicielle]
+[STRUCTURE] --> [Composite\nStructures hiérarchiques]
+[STRUCTURE] --> [Profil\nExtension UML avec stéréotypes]
+
+' Comportement
+[UML 2.5 DIAGRAMMES] --> [COMPORTEMENT]
+
+[COMPORTEMENT] --> [Activités\nModélise workflows]
+[COMPORTEMENT] --> [États\nTransitions entre états]
+[COMPORTEMENT] --> [Interaction\nCommunication objets]
+[COMPORTEMENT] --> [Use cases\nBesoins utilisateurs]
+[COMPORTEMENT] --> [Séquence\nOrdre interactions]
+[COMPORTEMENT] --> [Communication\nÉchanges de messages]
+[COMPORTEMENT] --> [Timing\nSynchronisation temporelle]
+[COMPORTEMENT] --> [Vue d'ensemble\nRésumé graphique du système]
+
+@enduml
+```
+<img width="790" height="1490" alt="Diagrammes UML" src="https://github.com/user-attachments/assets/31e49e65-7f26-4153-bee7-38cddf5d2dcc" />
+
+
