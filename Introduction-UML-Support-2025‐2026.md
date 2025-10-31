@@ -248,3 +248,85 @@ ARCH <--> QUAL : Traçabilité réglementaire
 ```
 
 <img width="1832" height="841" alt="Ligne de production médicaments" src="https://github.com/user-attachments/assets/9d2d2bc8-a4e7-41af-ae7d-88fcc05e24c5" />
+
+### 1.4 Pourquoi VOUS avez besoin d'UML
+
+#### Vous serez amenés à :
+1.  **Spécifier des besoins** pour des systèmes informatiques
+    * "Je veux un système qui fait X"
+    * Comment le décrire précisément aux développeurs ?
+2.  **Collaborer avec des équipes IT**
+    * Architectes logiciels, Développeurs, Intégrateurs
+    * **UML = langue commune**
+3.  **Concevoir des systèmes complexes**
+    * Valider la cohérence avant de construire physiquement
+    * Identifier les problèmes tôt
+4.  **Documenter des systèmes existants**
+    * Pour maintenance, formation, évolution
+5.  **Gérer l'interopérabilité**
+    * Entre systèmes hétérogènes
+    * Standards (STEP, IEC 61850, HL7...)
+    * **UML peut modéliser ces standards**
+
+#### Cas réel : Erreur de spécification coûteuse
+**Projet :** Nouveau système de supervision pour station géothermique  
+**Spécification textuelle** (2 pages Word) :
+> "Le système doit permettre de visualiser les températures en temps réel et de déclencher des alarmes si dépassement de seuils."
+
+**Résultat après 6 mois de développement :**
+* Développeur A : Interface web avec graphiques
+* Développeur B : Logs dans fichiers texte
+* Intégrateur : "Où sont les données ? Quel format ?"
+* Exploitant : "Je ne peux pas configurer les seuils !"
+
+**Coût :** 100k€ + 4 mois de refonte
+
+**Avec UML :**
+* Diagramme de cas d'usage : **QUI** fait **QUOI**
+* Diagramme de séquence : **COMMENT** ça interagit
+* Diagramme de classes : **QUELLES** données
+* Diagramme de composants : **QUELLE** architecture
+
+$\rightarrow$ Validation **AVANT** développement $\rightarrow$ Économie de 80k€
+
+---
+
+### 2. Histoire et contexte d'UML (30 min)
+
+#### 2.1 Les origines : La guerre des méthodes (années 1990)
+
+**Le problème :** Dans les années 1990, chaque expert avait SA méthode de modélisation :
+* **Grady Booch** : Méthode Booch (conception orientée objet)
+* **James Rumbaugh** : OMT (Object Modeling Technique)
+* **Ivar Jacobson** : OOSE (Object-Oriented Software Engineering) avec use cases
+
+**Résultat :** Équipes ne se comprenaient pas, outils incompatibles, pas de standard.
+
+**La solution : Unification (1997)**
+* Les trois experts se réunissent chez Rational Software.
+* **1997 :** UML 1.0 publié par l'OMG (Object Management Group)
+* **2005 :** UML 2.0 (ajout des composants, importante révision)
+* **2017 :** UML 2.5.1 (version actuelle)
+
+**UML = Unified Modeling Language**
+* **Unified :** fusion des méthodes
+* **Modeling :** pour concevoir, pas juste coder
+* **Language :** notation standardisée, pas une méthodologie
+
+#### 2.2 UML aujourd'hui
+
+##### Adoption massive
+* **Standard OMG :** reconnu internationalement
+* **Enseigné :** dans toutes les écoles d'ingénieurs
+* **Utilisé :** par toutes les grandes entreprises (Airbus, Thalès, Siemens, etc.)
+* **Outils :** des dizaines (gratuits et payants)
+
+##### Au-delà du logiciel : SysML
+* **UML :** principalement pour logiciel
+* **SysML (2007) :** extension d'UML pour ingénierie système
+    * Diagrammes d'exigences
+    * Diagrammes paramétriques (équations)
+    * Blocs (équivalent classes mais pour systèmes physiques)
+* **Utilisé dans :** aéronautique, automobile, défense, spatial
+
+#### 2.3 Les 14 diagrammes d'UML 2.5
