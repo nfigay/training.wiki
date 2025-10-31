@@ -112,3 +112,66 @@ DIR <--> TDB : Pilotage / Décision
 
 ```
 <img width="1465" height="299" alt="Station geothermique" src="https://github.com/user-attachments/assets/11b72112-245c-44c9-b222-4c0cb482083c" />
+
+**Systèmes informatiques impliqués :**
+* SCADA (Supervisory Control And Data Acquisition)
+* Historian (base de données temps réel)
+* GMAO (Gestion Maintenance Assistée par Ordinateur)
+* ERP (Enterprise Resource Planning)
+* Système de reporting
+
+**Question :** Comment tous ces systèmes communiquent-ils ?
+
+##### Exemple 2 : Réseau d'eau potable
+
+PlantUML:
+```
+@startuml Reseau_Distribution_Eau
+skinparam monochrome true
+skinparam shadowing false
+skinparam titleFontSize 20
+title RÉSEAU DE DISTRIBUTION D'EAU
+
+' Orientation du diagramme
+left to right direction
+
+' On force un ordre vertical entre les packages
+rectangle " " as spacer1 #white
+package "Infrastructure Physique" {
+    ' Alignement horizontal des composants
+    [Captage] as CAP
+    [Traitement] as TRT
+    [Stockage] as STO
+    [Distribution] as DIST
+    [Abonnés] as ABO
+}
+
+' Espacement visuel
+rectangle " " as spacer2 #white
+
+package "Systèmes Informatiques" {
+    [SIG (Cartographie Réseau)] as SIG
+    [Télégestion\n(Vannes, Débits, Pressions)] as TEL
+    [Laboratoire\n(Analyses Qualité)] as LAB
+    [Facturation Clients] as FACT
+    [Gestion Interventions] as GEST
+    [Reporting Réglementaire\n(ARS)] as REP
+}
+
+' Relations principales du flux physique (horizontales)
+CAP --> TRT : Eau brute
+TRT --> STO : Eau traitée
+STO --> DIST : Alimentation réseau
+DIST --> ABO : Distribution finale
+
+' Liaisons avec les systèmes informatiques
+SIG <--> DIST : Modélisation / Surveillance
+TEL <--> DIST : Commande / Mesures
+LAB <--> TRT : Analyses / Contrôle qualité
+FACT <--> ABO : Consommation / Facturation
+GEST <--> DIST : Ordres / Interventions
+REP <--> TRT : Données / Rapports ARS
+
+@enduml
+```
+<img width="1646" height="831" alt="Réseau de distribution d'eau" src="https://github.com/user-attachments/assets/69a311e7-4826-44db-b7fb-9ea96d2684de" />
