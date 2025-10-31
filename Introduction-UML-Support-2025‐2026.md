@@ -454,6 +454,50 @@ SCADA --> Opérateur : afficherGraphique()
 ```
 <img width="314" height="270" alt="image" src="https://github.com/user-attachments/assets/2f25e8ed-1c98-4b8f-84b9-9fb2119a03e6" />
 
+Note: introduire une vidéo qui montre dynamiquement le contenu du modèle, et sa représentation dans les 3 diagrammes: on change le nom du composant, cela affecte tous les diagrammes où il apparait.
+
+### 3.3 Analogie : Carte vs GPS
+
+- **Carte papier = Dessin**  
+  Statique, vue unique, pas de calcul d'itinéraire.
+- **GPS = Modèle**  
+  Données structurées, multiples vues, calcul d'itinéraire automatique, navigation interactive.
+- **UML = GPS**  
+  UML devient le GPS de votre système informatique : exploration dynamique et cohérence garantie.
+
+---
+
+## 4. Installation et prise en main des outils (60 min)
+
+### 4.1 Panorama des outils disponibles
+
+| Catégorie | Outils de dessin | Ateliers de modélisation (vrai UML) |
+|:----------|:----------------|:----------------------------------|
+| **Exemples** | PowerPoint, Visio, draw.io | PlantUML, Mermaid, MagicDraw/Cameo, Enterprise Architect, Papyrus, Modelio |
+| **Usage** | Croquis rapides, présentation | Diagrammes versionnés, documentation, projets industriels, modélisation sérieuse |
+| **Avantages** | Simplicité | Modèle complet, cohérence, génération, simulation |
+| **Limites** | Pas de modèle, pas de cohérence | Courbe d'apprentissage, coût (sauf gratuits), positionnement limité |
+
+### 4.2 Stratégie pour ce cours
+
+- Nous utiliserons **PlantUML** pour la rapidité.
+- Nous explorerons également des versions gratuites d'ateliers (Papyrus / Modelio) pour comprendre la différence entre **dessin** et **modélisation**.
+
+### 4.3 Installation PlantUML (tous)
+
+- **Option A : PlantUML en ligne (le plus simple)**  
+  Utiliser : [https://www.plantuml.com/plantuml/](https://www.plantuml.com/plantuml/)
+- **Option B : VSCode + Extension (recommandé)**  
+  Installer VSCode, l’extension PlantUML (jebbs.plantuml) et Java.
+- **Option C : IntelliJ IDEA + Plugin**
+
+### 4.4 Premier diagramme PlantUML (exercice guidé)
+
+**Exercice :** Station géothermique simple.  
+
+**Consigne :** Créer un diagramme de **cas d'utilisation** avec PlantUML.
+
+
 
 
 
