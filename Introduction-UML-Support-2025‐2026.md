@@ -431,5 +431,29 @@ Superviseur --> (Générer rapport)
 ```
 <img width="345" height="249" alt="image" src="https://github.com/user-attachments/assets/49c900c6-215b-406d-9f59-930a88441020" />
 
+**Vue 2 : Diagramme de séquence (pour les développeurs)
+
+```
+@startuml
+Opérateur -> SCADA : consulterDonnées()
+SCADA -> BDD : SELECT * FROM mesures
+BDD --> SCADA : résultats
+SCADA --> Opérateur : afficherGraphique()
+@enduml
+```
+<img width="412" height="207" alt="image" src="https://github.com/user-attachments/assets/040d1cd0-52a7-43e9-a823-c2c8d0a357f5" />
+
+**Vue 3 : Diagramme de composants (pour les architectes)
+
+```
+@startuml
+[Interface Web] --> [SCADA Core]
+[SCADA Core] --> [Historian DB]
+[SCADA Core] --> [Automate PLC]
+@enduml
+```
+<img width="314" height="270" alt="image" src="https://github.com/user-attachments/assets/2f25e8ed-1c98-4b8f-84b9-9fb2119a03e6" />
+
+
 
 
