@@ -109,4 +109,6 @@ OP <--> IS : Interaction / Commande
 MAINT <--> GMAO : Ordres / Rapports
 DIR <--> TDB : Pilotage / Décision
 @enduml
+
 ```
+<img width="1465" height="299" alt="Station geothermique" src="https://github.com/user-attachments/assets/11b72112-245c-44c9-b222-4c0cb482083c" />
