@@ -397,12 +397,13 @@ left to right direction
 
 #### 3.1 La différence cruciale
 
-| DESSINER (PowerPoint, Visio) | MODÉLISER (Atelier UML) |
-|:---|:---|
-| Fichier contient : rectangle, texte, flèche, position (x, y). | Fichier contient : **Actor** "Opérateur", **UseCase** "Surveiller production", **Association**. |
-| **Problèmes :**<br>❌ L'ordinateur ne "comprend" pas la sémantique.<br>❌ Modification manuelle partout.<br>❌ Impossible de vérifier la cohérence. | **Avantages :**<br>✅ L'ordinateur comprend la **SÉMANTIQUE**.<br>✅ Un élément sur plusieurs diagrammes → **modification unique**.<br>✅ Vérification de cohérence automatique.<br>✅ Génération documentation, code, tests. |
-| **Exemples typiques :**<br>- Diagrammes créés sur PowerPoint ou Visio<br>- Fichiers dispersés et non reliés | **Exemples typiques :**<br>- Diagrammes UML dans un atelier dédié<br>- Modèles centralisés avec liens automatiques |
-| **Conséquences :**<br>- Risque d'erreurs humaines<br>- Temps de maintenance élevé | **Conséquences :**<br>- Cohérence assurée<br>- Maintenance plus rapide<br>- Base pour documentation/code/tests |
+| DESSINER (PowerPoint, Visio) | MODÉLISER (Atelier UML) | PRODUCTION Text → Dessin (PlantUML) |
+|:---|:---|:---|
+| Fichier contient : rectangle, texte, flèche, position (x, y). | Fichier contient : **Actor** "Opérateur", **UseCase** "Surveiller production", **Association**. | Exemple PlantUML :<br>```\n@startuml\nActor Operateur\nUseCase "Surveiller production"\nOperateur --> "Surveiller production"\n@enduml\n``` |
+| **Problèmes :**<br>❌ L'ordinateur ne "comprend" pas la sémantique.<br>❌ Modification manuelle partout.<br>❌ Impossible de vérifier la cohérence. | **Avantages :**<br>✅ L'ordinateur comprend la **SÉMANTIQUE**.<br>✅ Un élément sur plusieurs diagrammes → **modification unique**.<br>✅ Vérification de cohérence automatique.<br>✅ Génération documentation, code, tests. | **Avantages :**<br>✅ Texte clair et réutilisable<br>✅ Génération automatique du diagramme<br>✅ Cohérence assurée avec le modèle texte |
+| **Exemples typiques :**<br>- Diagrammes créés sur PowerPoint ou Visio<br>- Fichiers dispersés et non reliés | **Exemples typiques :**<br>- Diagrammes UML dans un atelier dédié<br>- Modèles centralisés avec liens automatiques | **Exemples typiques :**<br>- PlantUML<br>- Mermaid<br>- Graphviz DOT |
+| **Conséquences :**<br>- Risque d'erreurs humaines<br>- Temps de maintenance élevé | **Conséquences :**<br>- Cohérence assurée<br>- Maintenance plus rapide<br>- Base pour documentation/code/tests | **Conséquences :**<br>- Diagrammes générés automatiquement<br>- Réduction des erreurs<br>- Facilité d’intégration dans la documentation |
+
 
 
 #### 3.2 Démonstration : Le même modèle, différentes vues
