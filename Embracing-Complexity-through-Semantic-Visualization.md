@@ -80,19 +80,14 @@ For instance:
 In this sense, the semantic–visual pipeline acts as a cognitive amplifier — extending the user’s capacity to reason about complex systems through interactive visual mediation.
 
 ## 3.4 A cognitive–semantic architecture
-+-----------------------------------------------------------+
-| Human Cognition |
-| (Interpretation, exploration, reasoning) |
-+-----------------------------------------------------------+
-| Visual Interaction & Representation |
-| (Layouts, glyphs, focus+context, storytelling) |
-+-----------------------------------------------------------+
-| Semantic Integration & Alignment |
-| (Ontologies, transformations, mappings) |
-+-----------------------------------------------------------+
-| Data & Model Foundations |
-| (Repositories, metamodels, knowledge graphs) |
-+-----------------------------------------------------------+
+
+| Layer                                | Description                                           |
+|--------------------------------------|-------------------------------------------------------|
+| **Human Cognition**                   | Interpretation, exploration, reasoning              |
+| **Visual Interaction & Representation** | Layouts, glyphs, focus+context, storytelling       |
+| **Semantic Integration & Alignment**  | Ontologies, transformations, mappings               |
+| **Data & Model Foundations**          | Repositories, metamodels, knowledge graphs          |
+
 
 ## 4.2 Hierarchical and Containment Techniques
 
@@ -297,24 +292,12 @@ Rather than a monolithic platform, the proposed approach relies on composable bu
 
 ## 6.1 The reference architecture
 
-+-----------------------------------------------------------+
-| User Interface & Interaction Layer |
-| - Semantic navigation, zoom, filtering, storytelling |
-| - Web UI, dashboards, cognitive feedback |
-+-----------------------------------------------------------+
-| Visualization & Analytics Layer |
-| - Graphs, treemaps, layers, 3D/AR/VR |
-| - D3.js, Cytoscape.js, Three.js, Vega, Dex.js |
-+-----------------------------------------------------------+
-| Semantic Integration Layer |
-| - Ontologies, metamodel mapping, data transformation |
-| - RDF/OWL, SHACL, JSON-LD, model transformation scripts |
-+-----------------------------------------------------------+
-| Model & Data Sources |
-| - Modeling tools, databases, simulation outputs |
-| - Archi, Modelio, ADOxx, PLM, SysML repositories |
-+-----------------------------------------------------------+
-
+| Layer                                | Description                                                                                  |
+|--------------------------------------|----------------------------------------------------------------------------------------------|
+| **User Interface & Interaction Layer** | - Semantic navigation, zoom, filtering, storytelling<br>- Web UI, dashboards, cognitive feedback |
+| **Visualization & Analytics Layer**   | - Graphs, treemaps, layers, 3D/AR/VR<br>- D3.js, Cytoscape.js, Three.js, Vega, Dex.js         |
+| **Semantic Integration Layer**        | - Ontologies, metamodel mapping, data transformation<br>- RDF/OWL, SHACL, JSON-LD, model transformation scripts |
+| **Model & Data Sources**              | - Modeling tools, databases, simulation outputs<br>- Archi, Modelio, ADOxx, PLM, SysML repositories |
 
 Each layer communicates through semantic APIs or exchange formats (e.g., JSON-LD, RDF, GraphML, XMI). The integration logic ensures that every visual element remains traceable to a semantic entity in the source model.
 
