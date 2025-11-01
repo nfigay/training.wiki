@@ -508,4 +508,58 @@ Beyond technical survey, semantic cartography is an epistemological shift: from 
 
 Ultimately, semantic cartography invites engineers, researchers, and decision-makers to see knowledge as a navigable landscape — a terrain where models, meanings, and viewpoints coexist, evolve, and interact. To embrace interconnected systems is not to simplify them, but to give them form, coherence, and visibility — to make them thinkable.
 
+# Annex: Follow-up on Semantic Cartography and ArchiCG
+
+This annex presents concrete implementations and theoretical extensions that follow from the ideas explored in the main article on **semantic visualization and semantic cartography**. It highlights both the practical toolchain prototype **ArchiCG** and further theorization of semantic cartography applied to interactive compound graphs.
+
+---
+
+## 1. ArchiCG: An Open-Source Prototype
+
+**ArchiCG** is an open-source initiative providing a practical implementation of semantic visualization concepts. It demonstrates how interactive, compound graphs derived from architectural models can be semantically grounded, navigable, and cognitively meaningful.
+
+- **Tool**: ArchiCG (open-source)  
+- **Links**: [Online editor](https://nfigay.github.io/ArchiCG/) | [GitHub repository](https://github.com/nfigay/ArchiCG)  
+- **Purpose**: To operationalize the semantic–visual pipeline by connecting model elements, semantic graphs, and interactive visualization.
+
+### Key Features and Alignment with the Article
+
+| Concept / Section | Implementation in ArchiCG |
+|------------------|---------------------------|
+| **Compound / nested graphs** (Section 4.1, 4.4) | Supports networks of networks, compound nodes, expand/collapse interactions. |
+| **Semantic traceability** (Sections 3, 5.1–5.2) | Each node and edge maps to formal model elements in ArchiMate, OWL, or ISO STEP. |
+| **Multiscale interactive visualization** (Sections 4.4–4.5) | Zoomable interfaces, semantic filtering, focus+context navigation. |
+| **Integration / federated semantic cartography** (Section 6.3) | Imports data from multiple modeling languages; aligns and federates semantic graphs. |
+| **Toolchain** (Sections 6.1–6.5) | Uses Cytoscape.js, D3.js for visualization, W2UI for interactive UI components. |
+
+**Notes**: ArchiCG is a research-oriented prototype. Some advanced features, like full 3D/AR or AI-driven storytelling, are in development. The project illustrates practical application of semantic visualization theory.
+
+---
+
+## 2. Semantic Cartography Theorization
+
+Beyond the prototype, the **theorization of semantic cartography** extends the article by formalizing principles for interactive, compound, multi-layered graphs:
+
+- **Semantic grounding**: Every visual element corresponds to a semantic entity in a model or ontology.  
+- **Cognitive mediation**: Visualization acts as a cognitive interface, translating formal semantics into perceptually meaningful representations.  
+- **Multi-layer navigation**: Systems of systems can be explored at multiple levels of abstraction while preserving semantic continuity.  
+- **Polycentric perspectives**: Supports multiple concurrent viewpoints (organizational, functional, technical, behavioral).  
+- **Semantic–visual pipeline**: Connects raw model data → semantic integration → visual encoding → human cognition (Section 3).  
+- **Interactive reasoning**: User interactions (selection, filtering, grouping) correspond to semantic operations, enabling visual reasoning over models (Sections 5.5–5.6).  
+
+This theorization frames **semantic cartography** as both a design discipline and a cognitive methodology, providing the conceptual backbone for tools like ArchiCG.
+
+---
+
+## 3. Annex Summary
+
+Together, **ArchiCG** and the semantic cartography theorization serve as **concrete follow-ups** to the article:
+
+1. ArchiCG demonstrates practical application of the concepts — bridging modeling languages, semantic graphs, and interactive visualization.  
+2. The semantic cartography theorization formalizes principles for building cognitively and semantically coherent interactive graphs.  
+3. Both provide pathways from the original theoretical exposition toward experimentation, prototyping, and further research in semantic visualization of complex systems.
+
+This annex situates ArchiCG and the theorization explicitly as **extensions of the article**, offering both practical and theoretical continuity.
+
+
 
