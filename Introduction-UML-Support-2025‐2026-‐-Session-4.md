@@ -470,4 +470,4 @@ L'UML, c'est juste un langage. Ce qui compte, c'est **le process**, la **méthod
 
 Voilà, j'espère que c'est clair. La prochaine fois, on travaille sur **vos** cas concrets. Envoyez-moi vos modèles, et on avance ensemble.
 
-Bonne soirée à tous !
+Bonne soirée à tous!
